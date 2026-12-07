@@ -27,7 +27,7 @@ Edite `data/precos.json`. Cada estádio (pela UF) tem as fases com `[Cat. 1, Cat
 - `estimados` = categorias com valor ainda estimado, sem comprovante (ícone amarelo na tabela por fase). Exemplo: `"estimados": { "RJ": { "quartas": [1, 2] } }`. Quando o comprovante chegar, corrija o preço e tire a categoria daqui.
 - A tabela "Preço por jogo, por fase" é montada a partir deste arquivo; não precisa editá-la à mão.
 - `notas` = texto curto acima dos valores de uma fase na tabela por fase. Exemplo: `"notas": { "RJ": { "brasil": "(abertura)" } }`.
-- O aviso vermelho do topo (comprovantes que faltam) é texto fixo no `index.html`: atualize-o junto com os preços.
+- `avisos_estadio` = aviso vermelho (texto com HTML) logo abaixo de um estádio. Hoje só SP (semifinal M61, Cat. 3 sem comprovante). Quando o comprovante chegar, preencha o preço e apague o aviso.
 - Fases: `grupos`, `brasil` (jogos do Brasil na fase de grupos), `oitavas`, `quartas`, `semifinal`, `final`, `terceiro`.
 
 ## Depois do sorteio (11/12)
@@ -54,7 +54,7 @@ Feita para depois do sorteio de 11/12 e **não deve ir ao ar antes dele**: os gr
 - Jogo sem preço: caixa "Preço não divulgado" ocupando as colunas de quantidade, categoria e preço.
 - Quadro "Seleções classificadas": clicar numa seleção mostra a rota; clicar de novo, ou em "Ocultar rota" (na faixa do título), oculta. As 3 vagas da repescagem também são clicáveis (posição no lugar da bandeira). Abaixo dos grupos, as 6 seleções que disputam a repescagem (`repescagem_candidatas` em `data/selecoes.json`, sem clique).
 - Rota nos confrontos: o nome da seleção vira a tag dentro do texto do jogo. Azul-escuro na fase de grupos (certeza de jogo), azul-claro no mata-mata (possibilidade), no lugar de "1º Grupo X" ou "Venc. M..". Na final e no 3º lugar: "[Seleção] x Venc./Perd. da outra semi".
-- Faixa vinho do Raio-X (de borda a borda) com as capas dos posts, acima das seleções; a barra roxa do topo saiu.
+- Faixa vinho do Raio-X (de borda a borda) com as capas dos posts, no topo da página; a barra roxa e o aviso vermelho do topo saíram. O aviso da M61 (Cat. 3 sem comprovante) fica logo abaixo do estádio de São Paulo.
 - Topo: caixas "1 Calcule custos" e "2 Acompanhe uma seleção" no lugar do aviso de pacotes e do aviso do sorteio.
 
 ## Celular (até 640 px)
@@ -64,6 +64,7 @@ Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `s
 - Seleções classificadas: título na 1ª linha; "29 de 32" à esquerda e "Ocultar rota" à direita na 2ª. Grupos e as 6 seleções da repescagem rolam juntos para o lado (página mais curta); as vagas da repescagem aparecem como "Repesc. 1/2/3".
 - Rota da seleção em lista vertical (`#rota-mobile` no `index.html`, preenchida pelo `app.js`), no lugar do fluxograma.
 - Cada jogo em 3 linhas: "M4 · Sexta · 25/06" e a fase à direita | confronto | quantidade, categorias e preço (ou "Preço não divulgado"). Dia da semana por extenso, sem "-feira". Cabeçalho Qtd./Categoria/Inteira escondido. Botões maiores.
+- Estádios recolhidos: aparece só o título; tocar abre e fecha a seção inteira (com o aviso vermelho de SP junto). Com uma seleção escolhida, o título mostra quantos jogos da rota estão naquele estádio (ex.: "2 jogos da rota").
 - Mapa do estádio recolhido em "Ver mapa do estádio", logo abaixo do nome do estádio, acima da lista de jogos.
 - "Seu resumo" só com a altura do conteúdo, e barra fixa no rodapé com jogos, ingressos e total quando há jogo marcado.
 - Aviso vermelho com letra menor e dica "Arraste para o lado" na tabela por fase e nas capas.

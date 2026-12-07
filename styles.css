@@ -9,7 +9,7 @@ button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: tra
 button:disabled { cursor: not-allowed; }
 h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
-.page { max-width: 1320px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 28px; }
+.page { max-width: 1320px; margin: 0 auto; padding: 0 32px 56px; display: flex; flex-direction: column; gap: 28px; }
 
 /* Caixas de aviso */
 .box { border-radius: 12px; padding: 14px 20px; font-size: 16px; line-height: 1.5; }
@@ -136,6 +136,10 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .games { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .games-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; padding: 0 15px 4px; }
 .games-head h2 { margin: 0; flex: 1 1 200px; font-size: 24px; color: #1f2933; }
+/* no computador, o título do estádio é só texto; o botão de abrir/fechar só funciona no celular */
+.city-toggle { all: unset; font: inherit; color: inherit; cursor: default; }
+.chev, .rota-count { display: none; }
+.city-block { display: flex; flex-direction: column; gap: 18px; }
 .games-head h2 span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #616e7c; }
 .col-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
 .col-qtd { width: 48px; margin-right: 8px; }
@@ -224,7 +228,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
 /* Celular (até 640 px): nada daqui afeta o desktop */
 @media (max-width: 640px) {
-  .page { padding: 24px 14px 40px; gap: 22px; }
+  .page { padding: 0 14px 40px; gap: 22px; }
   .intro h1 { font-size: 32px; }
 
   /* aviso vermelho: continua centralizado, letra menor */
@@ -279,6 +283,15 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
   /* Linhas dos jogos em 3 faixas: código e confronto | data e fase | quantidade, categorias e preço */
   .city { padding: 14px 12px 16px; }
+  /* estádios recolhidos: só o título; tocar abre e fecha (o aviso do estádio vai junto) */
+  .city-block { gap: 10px; }
+  .city-toggle { cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; width: 100%; box-sizing: border-box; padding-right: 26px; position: relative; }
+  .chev { display: block; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2.5px solid #5b3fa0; border-bottom: 2.5px solid #5b3fa0; transform: rotate(45deg); transition: transform .15s; }
+  .city-block.open .chev { transform: rotate(-135deg); margin-top: -2px; }
+  .rota-count { display: inline-block; flex-basis: 100%; width: fit-content; max-width: max-content; margin-top: 4px; padding: 1px 8px; border-radius: 5px; background: #c5d5f0; color: #002776; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; }
+  .city-block:not(.open) .city { padding: 12px; }
+  .city-block:not(.open) .games-head { padding-bottom: 0; }
+  .city-block:not(.open) .game, .city-block:not(.open) .map-mobile, .city-block:not(.open) .city-note { display: none; }
   .games-head { padding: 0 4px 4px; }
   .games-head .col-label { display: none; }
   /* 1ª linha: M4 · Sexta · 25/06 e a fase à direita; 2ª: o confronto; 3ª: quantidade, categorias e preço */

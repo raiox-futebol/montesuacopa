@@ -26,7 +26,7 @@
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
   var MAX_QTD = 10;
 
-  var estadios = [], precos = {}, estimados = {}, notas = {}, jogos = {};
+  var estadios = [], precos = {}, estimados = {}, notas = {}, avisos = {}, jogos = {};
   var selecoes = {}, SLOT = {}, candidatas = [];
   var st = { sel: [], qtd: {}, time: null };
 
@@ -178,8 +178,12 @@
         return '<div class="game' + (p ? '' : ' no-price') + '" data-game="' + j.codigo + '">' +
           '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
       }).join('');
-      return '<section class="card city"><div class="city-body"><div class="games">' +
-        '<div class="games-head"><h2>' + esc(e.cidade) + ' <span>' + esc(e.estadio) + '</span></h2>' +
+      // no celular, cada estádio começa recolhido (só o título); tocar no título abre e fecha a seção inteira,
+      // incluindo o aviso vermelho do estádio, quando houver (avisos_estadio em data/precos.json)
+      var aviso = avisos[e.uf] ? '<div role="note" class="box box-red city-note">' + avisos[e.uf] + '</div>' : '';
+      return '<div class="city-block" data-city="' + e.uf + '"><section class="card city"><div class="city-body"><div class="games">' +
+        '<div class="games-head"><h2><button type="button" class="city-toggle" data-toggle="' + e.uf + '" aria-expanded="false">' +
+        esc(e.cidade) + ' <span>' + esc(e.estadio) + '</span><b class="rota-count" hidden></b><i class="chev" aria-hidden="true"></i></button></h2>' +
         '<span class="col-label col-qtd">Qtd.</span><span class="col-label col-cat">Categoria</span><span class="col-label col-price">Inteira</span></div>' +
         // no celular, o mapa fica recolhido acima da lista de jogos e abre ao tocar
         '<details class="map-mobile"><summary>Ver mapa do estádio</summary>' +
@@ -187,7 +191,7 @@
         linhas + '</div>' +
         '<figure class="map"><span>Selecione uma categoria em cada jogo para ver o preço.</span>' +
         '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></figure>' +
-        '</div></section>';
+        '</div></section>' + aviso + '</div>';
     }).join('');
     document.getElementById('cidades').innerHTML = html;
   }
@@ -274,6 +278,13 @@
       }
     });
 
+    // celular: no título de cada estádio recolhido, quantos jogos da rota estão ali
+    document.querySelectorAll('.city-block').forEach(function (bl) {
+      var n = bl.querySelectorAll('.game .tag-name').length, el = bl.querySelector('.rota-count');
+      el.hidden = !n;
+      el.textContent = n ? n + (n === 1 ? ' jogo da rota' : ' jogos da rota') : '';
+    });
+
     // resumo
     var itens = st.sel.map(function (s) { var q = qtdDe(s[0]), v = precoDe(s[0], s[1]); return { codigo: s[0], cat: s[1], q: q, v: v == null ? null : v * q }; })
       .filter(function (x) { return x.v != null; });
@@ -300,7 +311,12 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b || b.disabled) return;
-    if (b.hasAttribute('data-team')) setTime(b.getAttribute('data-team'));
+    if (b.hasAttribute('data-toggle')) {
+      // abre/fecha o estádio (só tem efeito visual no celular)
+      var bloco = b.closest('.city-block'), aberto = !bloco.classList.contains('open');
+      bloco.classList.toggle('open', aberto);
+      b.setAttribute('aria-expanded', aberto);
+    } else if (b.hasAttribute('data-team')) setTime(b.getAttribute('data-team'));
     else if (b.classList.contains('clear-team')) setTime(null);
     else if (b.hasAttribute('data-remove')) {
       var c = b.getAttribute('data-remove');
@@ -332,6 +348,7 @@
     precos = res[1].precos;
     estimados = res[1].estimados || {};
     notas = res[1].notas || {};
+    avisos = res[1].avisos_estadio || {};
     estadios.forEach(function (e) {
       e.jogos.forEach(function (j) { jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto }; });
     });

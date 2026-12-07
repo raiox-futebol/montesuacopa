@@ -1,5 +1,5 @@
 {
- "_leia": "Preço da inteira em reais, por estádio (UF) e fase: [Cat. 1, Cat. 2, Cat. 3]. Use null para categoria sem preço (aparece com o ícone vermelho). Fase ausente = \"Preço não divulgado\" (final e 3º lugar). Em \"estimados\", liste as categorias (1, 2 ou 3) cujo valor ainda é estimado, sem comprovante (aparecem com o ícone amarelo). Em \"notas\", um texto curto que aparece acima dos valores de uma fase na tabela por fase.",
+ "_leia": "Preço da inteira em reais, por estádio (UF) e fase: [Cat. 1, Cat. 2, Cat. 3]. Use null para categoria sem preço (aparece com o ícone vermelho). Fase ausente = \"Preço não divulgado\" (final e 3º lugar). Em \"estimados\", liste as categorias (1, 2 ou 3) cujo valor ainda é estimado, sem comprovante (aparecem com o ícone amarelo). Em \"notas\", um texto curto que aparece acima dos valores de uma fase na tabela por fase. Em \"avisos_estadio\", um aviso vermelho (texto com HTML) que aparece logo abaixo do estádio daquela UF; apague a entrada quando o comprovante chegar.",
  "precos": {
   "RJ": {
    "grupos": [
@@ -138,16 +138,13 @@
    ]
   }
  },
- "estimados": {
-  "RJ": {
-   "quartas": [
-    2
-   ]
-  }
- },
+ "estimados": {},
  "notas": {
   "RJ": {
    "brasil": "(abertura)"
   }
+ },
+ "avisos_estadio": {
+  "SP": "<b>Semifinal M61, Categoria 3: não dá para selecionar.</b> É a única partida em que não conseguimos comprovar o valor. Se você comprou esse jogo, fale com o <b>@raiox_futebol</b> no <a href=\"https://www.instagram.com/raiox_futebol\">Instagram</a> ou no <a href=\"https://x.com/raiox_futebol\">X</a>: isso ajuda a complementar os dados do site."
  }
 }
