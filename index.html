@@ -17,36 +17,22 @@
 </head>
 <body>
 
-<aside class="social" aria-label="Redes sociais">
-  <span>Siga <b>@raiox_futebol</b> para dados sobre competições femininas brasileiras:</span>
-  <span class="social-links"><a href="https://x.com/raiox_futebol">X</a><a href="https://www.instagram.com/raiox_futebol">Instagram</a></span>
-</aside>
-
 <div class="page">
 
-  <div role="note" class="box box-red"><b>Faltam comprovantes de 2 jogos:</b> a <b>semifinal de São Paulo (Jogo 61) na Categoria 3</b>, ainda sem preço, e as <b>quartas do Rio de Janeiro (Jogo 58) na Categoria 2</b>, que por enquanto mostra valor estimado. Comprou um Passaporte Flex com ao menos um desses jogos?<br><b>Ajude a complementar nossos dados:</b> fale com o <b>@raiox_futebol</b> no <a href="https://x.com/raiox_futebol">X</a> ou no <a href="https://www.instagram.com/raiox_futebol">Instagram</a>.</div>
+  <div role="note" class="box box-red">Faltam comprovantes de 2 jogos:<br>· a <b>semifinal em São Paulo (Jogo 61) na Categoria 3</b>, ainda sem preço<br>· <b>quartas de final no Rio de Janeiro (Jogo 58) na Categoria 2</b>, que mostra um valor estimado<br>Comprou um Passaporte com ao menos um desses jogos? <b>Ajude a complementar nossos dados:</b> fale com o <b>@raiox_futebol</b> no <a href="https://x.com/raiox_futebol">X</a> ou no <a href="https://www.instagram.com/raiox_futebol">Instagram</a>.</div>
 
   <div class="top">
     <div class="top-main">
       <header class="intro">
-        <div class="eyebrow">Raio-X Futebol de Mulheres · Copa do Mundo Feminina 2027</div>
+        <div class="eyebrow">Especial · Raio-X Futebol de Mulheres · Copa do Mundo Feminina 2027</div>
         <h1>Monte sua Copa</h1>
-        <p>O preço é o valor de cada jogo individualmente cobrado pela FIFA nos Passaportes Flex e Arena (retirado o desconto de 27%), conforme descrito no site oficial e em comprovantes de compra. Em cada estádio, escolha a categoria e marque os jogos. Os valores são de ingressos inteiros e o total da compra simulada aparece no resumo. Também dá para remontar o Passaporte Arena ou o Passaporte Seleção Brasileira escolhendo os jogos desses pacotes um por um.</p>
+        <p>O site utiliza o <b>preço inteiro avulso</b> de cada ingresso para cálculo. Os dados foram baseados nos valores cobrados pela FIFA em Passaportes Flex e Arena, retirado o desconto de 27%, conforme descrito no site oficial e em comprovantes de compra.</p>
       </header>
 
-      <div role="note" class="box box-dark"><b>Ainda dá para comprar pacotes:</b> os Passaportes Arena e Flex estão à venda no site da FIFA até 8 de dezembro.</div>
-
-      <section class="card options" aria-label="Opções de cálculo">
-        <div class="options-row">
-          <span class="label">O que você quer calcular?</span>
-          <div class="pills" id="modes"></div>
-        </div>
-        <div class="arena" id="arena" hidden>
-          <span class="arena-q">Qual estádio será sua casa na Copa de 2027?</span>
-          <div class="arena-grid" id="arena-opts"></div>
-        </div>
-        <p class="hint">Depois de 8/dez, a FIFA só venderá ingressos avulsos, sem pacotes. Por isso, os passaportes aqui são uma <b>simulação</b>: quem perdeu o pacote que queria ainda pode ir aos mesmos jogos, mas terá que remontá-lo comprando jogo por jogo.</p>
-      </section>
+      <div class="howto" role="list" aria-label="Como usar o site">
+        <div class="howto-item" role="listitem"><span class="howto-n" aria-hidden="true">1</span><p><b>Calcule custos</b>Em cada estádio desejado, escolha os jogos, o setor dos assentos e a quantidade de ingressos. O total da compra simulada aparece no resumo ao lado</p></div>
+        <div class="howto-item" role="listitem"><span class="howto-n" aria-hidden="true">2</span><p><b>Acompanhe uma seleção</b>Clique na seleção que quer assistir para destacar os jogos dela na lista e conhecer sua possível rota até a final</p></div>
+      </div>
     </div>
 
     <aside class="summary-wrap" id="resumo" aria-label="Resumo">
@@ -54,53 +40,85 @@
         <h2>Seu resumo</h2>
         <div class="summary-head" id="summary-head"></div>
         <div class="summary-list"><ul id="summary-list"></ul></div>
-        <div class="summary-total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
-        <p class="warn" id="warn" hidden></p>
+        <div class="summary-total"><span>Total</span><strong id="total">R$ 0</strong></div>
       </div>
     </aside>
   </div>
 
-  <div role="note" class="box box-dark box-center"><b>Sorteio dos grupos em 11 de dezembro.</b> Depois dele, esta página será atualizada com as seleções de cada jogo.</div>
+  <!-- faixa de divulgação: o fundo vinho vai de borda a borda; texto e capas ficam na margem do conteúdo -->
+  <section class="raiox" aria-label="Raio-X Futebol de Mulheres">
+    <div class="raiox-text">
+      <span class="raiox-kicker">Conheça</span>
+      <h2>Raio-X Futebol de Mulheres</h2>
+      <p>Este site foi feito por <b>@raiox_futebol</b>, um projeto sobre dados de competições femininas brasileiras</p>
+      <div class="raiox-links"><a class="btn-light" href="https://www.instagram.com/raiox_futebol">Instagram</a><a class="btn-line" href="https://x.com/raiox_futebol">X (Twitter)</a><span class="swipe-hint swipe-hint-light">Arraste para o lado →</span></div>
+    </div>
+    <div class="raiox-posts">
+      <div class="raiox-cards">
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-1.jpg" alt="Post do @raiox_futebol: Em 2026, pelo menos 49 clubes mantiveram o futebol feminino por escolha" width="480" height="407" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-2.jpg" alt="Post do @raiox_futebol: Só existe Campeonato Brasileiro Feminino a partir de 2017" width="480" height="407" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-3.jpg" alt="Post do @raiox_futebol: 62 edições em 20 anos: competições femininas da CBF de 2007 a 2026" width="480" height="407" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-4.jpg" alt="Post do @raiox_futebol: Licenciamento de Clubes em dia? Futebol feminino da Série A em 2027" width="480" height="407" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
 
-  <section class="card route" aria-label="Rota do Brasil">
-    <h2>Rota do Brasil</h2>
-    <div class="route-scroll">
-      <div class="route-grid" role="img" aria-label="Fase de grupos no Rio de Janeiro, em São Paulo e em Brasília. Se o Brasil se classificar em 1º do Grupo A: oitavas em Fortaleza, quartas em Belo Horizonte e semifinal em São Paulo. Se se classificar em 2º: oitavas em Belo Horizonte, quartas em Fortaleza e semifinal no Rio de Janeiro. Final no Rio de Janeiro.">
+  <section class="card selecoes" aria-label="Seleções classificadas">
+    <div class="selecoes-bar">
+      <h2>Seleções classificadas</h2>
+      <span class="selecoes-count" id="selecoes-count"></span>
+      <button type="button" class="clear-team" id="clear-team" hidden><span aria-hidden="true">×</span>Ocultar rota</button>
+    </div>
+    <div class="selecoes-body">
+      <p class="swipe-hint">Arraste os grupos para o lado →</p>
+      <div class="groups-scroll"><div class="groups" id="groups"></div></div>
+      <div class="po" role="group" aria-label="Repescagem">
+        <p><b>Repescagem:</b> 6 seleções disputam as 3 vagas de repescagem. Serão definidas em torneio em fevereiro e março de 2027</p>
+        <div class="po-scroll"><ul class="po-list" id="po-list"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card route" aria-label="Rota da seleção">
+    <h2 id="rota-title">Rota da seleção</h2>
+    <div class="route-empty" id="rota-empty"><span><b>Escolha uma seleção no quadro acima</b> para ver a rota dela até a final e destacar os jogos nos estádios.</span></div>
+    <div class="route-scroll" id="rota-flow" hidden>
+      <div class="route-grid" role="img" id="rota-aria" aria-label="">
         <span class="rl" style="grid-column: 1 / 6; grid-row: 1">Fase de grupos</span>
-        <span class="rt certo" style="grid-column: 1; grid-row: 2">Rio de Janeiro</span>
+        <span class="rt certo" data-rota="g1" style="grid-column: 1; grid-row: 2"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 2; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt certo" style="grid-column: 3; grid-row: 2">São Paulo</span>
+        <span class="rt certo" data-rota="g2" style="grid-column: 3; grid-row: 2"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 4; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt certo" style="grid-column: 5; grid-row: 2">Brasília</span>
-        <div class="rsplit" style="grid-column: 6; grid-row: 1 / 4"><svg aria-hidden="true" viewBox="0 0 170 86"><path d="M2 43H96C114 43 112 13 128 13H162M96 43C114 43 112 73 128 73H162"/><path class="f" d="M162 9L168 13L162 17ZM162 69L168 73L162 77Z"/><text x="145" y="8">em 1º</text><text x="145" y="86">em 2º</text></svg><span class="rsplit-label" style="top: 28px">Se o Brasil</span><span class="rsplit-label" style="top: 47px">se classificar</span></div>
-        <span class="rt" style="grid-column: 7; grid-row: 1">Fortaleza</span>
+        <span class="rt certo" data-rota="g3" style="grid-column: 5; grid-row: 2"></span>
+        <div class="rsplit" style="grid-column: 6; grid-row: 1 / 4"><svg aria-hidden="true" viewBox="0 0 170 86"><path d="M2 43H96C114 43 112 13 128 13H162M96 43C114 43 112 73 128 73H162"/><path class="f" d="M162 9L168 13L162 17ZM162 69L168 73L162 77Z"/><text x="145" y="8">em 1º</text><text x="145" y="86">em 2º</text></svg><span class="rsplit-label" data-rota="se" style="top: 28px"></span><span class="rsplit-label" data-rota="se2" style="top: 47px"></span></div>
+        <span class="rt" data-rota="o1" style="grid-column: 7; grid-row: 1"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 8; grid-row: 1"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 9; grid-row: 1">Belo Horizonte</span>
+        <span class="rt" data-rota="q1" style="grid-column: 9; grid-row: 1"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 10; grid-row: 1"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 11; grid-row: 1">São Paulo</span>
+        <span class="rt" data-rota="s1" style="grid-column: 11; grid-row: 1"></span>
         <span class="rl" style="grid-column: 7; grid-row: 2">Oitavas</span>
         <span class="rl" style="grid-column: 9; grid-row: 2">Quartas</span>
         <span class="rl" style="grid-column: 11; grid-row: 2">Semifinal</span>
-        <span class="rt" style="grid-column: 7; grid-row: 3">Belo Horizonte</span>
+        <span class="rt" data-rota="o2" style="grid-column: 7; grid-row: 3"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 8; grid-row: 3"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 9; grid-row: 3">Fortaleza</span>
+        <span class="rt" data-rota="q2" style="grid-column: 9; grid-row: 3"></span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 10; grid-row: 3"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 11; grid-row: 3">Rio de Janeiro</span>
+        <span class="rt" data-rota="s2" style="grid-column: 11; grid-row: 3"></span>
         <svg class="rjoin" aria-hidden="true" viewBox="0 0 40 86" style="grid-column: 12; grid-row: 1 / 4"><path d="M2 13C20 13 18 43 34 43M2 73C20 73 18 43 34 43"/><path class="f" d="M32 39L38 43L32 47Z"/></svg>
         <span class="rl" style="grid-column: 13; grid-row: 1">Final</span>
-        <span class="rt" style="grid-column: 13; grid-row: 2">Rio de Janeiro</span>
+        <span class="rt" data-rota="f" style="grid-column: 13; grid-row: 2"></span>
       </div>
       <div class="route-legend">
         <span><i class="tag-sample br">Rota</i>certeza de jogo</span>
         <span><i class="tag-sample">Rota</i>possibilidade de jogo</span>
       </div>
     </div>
-    <!-- só no celular: a rota em lista vertical -->
-    <div class="route-mobile">
+    <!-- só no celular: a rota em lista vertical (preenchida pelo app.js) -->
+    <div class="route-mobile" id="rota-mobile" hidden>
       <ol>
-        <li><span class="rm-label">Fase de grupos</span><span class="rm-path"><b class="rt certo">Rio de Janeiro</b><i>→</i><b class="rt certo">São Paulo</b><i>→</i><b class="rt certo">Brasília</b></span></li>
-        <li><span class="rm-label">Caso se classifique</span><div class="rm-ko"><span></span><span class="rm-ph">Oitavas</span><i class="rm-ph-arrow">→</i><span class="rm-ph">Quartas</span><i class="rm-ph-arrow">→</i><span class="rm-ph">Semifinal</span><span class="rm-pos">em 1º</span><b class="rt">Fortaleza</b><i>→</i><b class="rt">Belo Horizonte</b><i>→</i><b class="rt">São Paulo</b><span class="rm-pos">em 2º</span><b class="rt">Belo Horizonte</b><i>→</i><b class="rt">Fortaleza</b><i>→</i><b class="rt">Rio de Janeiro</b></div></li>
-        <li><span class="rm-label">Final</span><span class="rm-path"><b class="rt">Rio de Janeiro</b></span></li>
+        <li><span class="rm-label">Fase de grupos</span><span class="rm-path"><b class="rt certo" data-rota="g1"></b><i>→</i><b class="rt certo" data-rota="g2"></b><i>→</i><b class="rt certo" data-rota="g3"></b></span></li>
+        <li><span class="rm-label"><span data-rota="caso"></span></span><div class="rm-ko"><span></span><span class="rm-ph">Oitavas</span><i class="rm-ph-arrow">→</i><span class="rm-ph">Quartas</span><i class="rm-ph-arrow">→</i><span class="rm-ph">Semifinal</span><span class="rm-pos">em 1º</span><b class="rt" data-rota="o1"></b><i>→</i><b class="rt" data-rota="q1"></b><i>→</i><b class="rt" data-rota="s1"></b><span class="rm-pos">em 2º</span><b class="rt" data-rota="o2"></b><i>→</i><b class="rt" data-rota="q2"></b><i>→</i><b class="rt" data-rota="s2"></b></div></li>
+        <li><span class="rm-label">Final</span><span class="rm-path"><b class="rt" data-rota="f"></b></span></li>
       </ol>
       <div class="route-legend">
         <span><i class="tag-sample br">Rota</i>certeza de jogo</span>

@@ -1,0 +1,354 @@
+{
+ "_leia": "Seleções classificadas. ATENÇÃO: grupo e posição são FICTÍCIOS (teste), exceto o Brasil, que é o A1 oficial. Depois do sorteio de 11/12, troque grupo e posição pelos reais; seleção sem vaga fica fora da lista e a posição aparece como 'a definir'. Campos: chave, nome (curto, usado nos confrontos), nome_completo (no quadro), artigo e de (para 'Rota do Brasil', 'Se a Espanha'...), grupo, posicao (1 a 4), bandeira (desenho simplificado em SVG, viewBox 0 0 30 20). Vagas da repescagem (decididas entre 23/2 e 6/3/2027): entradas com \"repescagem\": true, nome \"Repescagem 1/2/3\" (caminhos 1 a 3 da repescagem); ficam no pote 4, então só podem cair nas posições A4, B2, C3, D4, E2, F3, G4 ou H2 (Apêndice B do regulamento do sorteio). São clicáveis (mostram a rota da vaga) e não contam no total de classificadas.",
+ "selecoes": [
+  {
+   "chave": "BRA",
+   "nome": "Brasil",
+   "nome_completo": "Brasil",
+   "artigo": "o",
+   "de": "do",
+   "grupo": "A",
+   "posicao": 1,
+   "bandeira": "<rect width=\"30\" height=\"20\" fill=\"#009c3b\"/><path d=\"M15 2.2L27.5 10L15 17.8L2.5 10Z\" fill=\"#ffdf00\"/><circle cx=\"15\" cy=\"10\" r=\"4.6\" fill=\"#002776\"/><path d=\"M10.6 9.2Q15 8.2 19.4 10.6\" stroke=\"#fff\" stroke-width=\".7\" fill=\"none\"/>"
+  },
+  {
+   "chave": "AO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "A",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "AO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "A",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "AO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "A",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "BO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "B",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "BO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "B",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "BO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "B",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "BO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "B",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "CO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "C",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "CO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "C",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "CO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "C",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "CO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "C",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "DO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "D",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "DO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "D",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "DO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "D",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "DO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "D",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "EO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "E",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "EO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "E",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "EO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "E",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "EO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "E",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "FO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "F",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "FO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "F",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "FO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "F",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "FO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "F",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "GO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "G",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "GO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "G",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "GO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "G",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "GO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "G",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "HO1",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "H",
+   "posicao": 1,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "HO2",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "H",
+   "posicao": 2,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "HO3",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "H",
+   "posicao": 3,
+   "artigo": "a",
+   "de": "da"
+  },
+  {
+   "chave": "HO4",
+   "nome": "A definir",
+   "nome_completo": "A definir",
+   "repescagem": true,
+   "grupo": "H",
+   "posicao": 4,
+   "artigo": "a",
+   "de": "da"
+  }
+ ],
+ "repescagem_candidatas": {
+  "_leia": "As 6 seleções que disputam as 3 vagas da repescagem (torneio em fevereiro e março de 2027). Aparecem numa fileira abaixo dos grupos, sem clique. Quando a repescagem acabar, apague esta lista e troque as entradas PO1–PO3 pelas seleções classificadas.",
+  "lista": [
+   {
+    "nome": "África do Sul",
+    "bandeira": "<rect width=\"30\" height=\"10\" fill=\"#e03c31\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#001489\"/><path d=\"M0 0L13 10L0 20Z\" fill=\"#fff\"/><path d=\"M0 0H5L15 7.5H30V12.5H15L5 20H0Z\" fill=\"#fff\"/><path d=\"M0 1.6L12.4 10L0 18.4Z\" fill=\"#ffb81c\"/><path d=\"M0 0H2.6L13.8 8.6H30V11.4H13.8L2.6 20H0V17.3L10.4 10L0 2.7Z\" fill=\"#007749\"/><path d=\"M0 3.6L9 10L0 16.4Z\" fill=\"#000\"/>"
+   },
+   {
+    "nome": "Gana",
+    "bandeira": "<rect width=\"30\" height=\"6.67\" fill=\"#ce1126\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fcd116\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#006b3f\"/><polygon points=\"15.00,6.80 15.75,8.96 18.04,9.01 16.22,10.40 16.88,12.59 15.00,11.28 13.12,12.59 13.78,10.40 11.96,9.01 14.25,8.96\" fill=\"#000\"/>"
+   },
+   {
+    "nome": "Venezuela",
+    "bandeira": "<rect width=\"30\" height=\"6.67\" fill=\"#ffcc00\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#00247d\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#cf142b\"/><circle cx=\"10.68\" cy=\"10.90\" r=\".6\" fill=\"#fff\"/><circle cx=\"11.48\" cy=\"9.57\" r=\".6\" fill=\"#fff\"/><circle cx=\"12.70\" cy=\"8.59\" r=\".6\" fill=\"#fff\"/><circle cx=\"14.20\" cy=\"8.07\" r=\".6\" fill=\"#fff\"/><circle cx=\"15.80\" cy=\"8.07\" r=\".6\" fill=\"#fff\"/><circle cx=\"17.30\" cy=\"8.59\" r=\".6\" fill=\"#fff\"/><circle cx=\"18.52\" cy=\"9.57\" r=\".6\" fill=\"#fff\"/><circle cx=\"19.32\" cy=\"10.90\" r=\".6\" fill=\"#fff\"/>"
+   },
+   {
+    "nome": "El Salvador",
+    "bandeira": "<rect width=\"30\" height=\"20\" fill=\"#0047ab\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"2\" fill=\"none\" stroke=\"#c9a227\" stroke-width=\".8\"/>"
+   },
+   {
+    "nome": "Haiti",
+    "bandeira": "<rect width=\"30\" height=\"10\" fill=\"#00209f\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#d21034\"/><rect x=\"11\" y=\"6.5\" width=\"8\" height=\"7\" fill=\"#fff\"/>"
+   },
+   {
+    "nome": "Áustria",
+    "bandeira": "<rect width=\"30\" height=\"20\" fill=\"#c8102e\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#fff\"/>"
+   }
+  ]
+ }
+}

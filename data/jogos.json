@@ -1,13 +1,5 @@
 {
  "_leia": "Calendário e confrontos. fase: grupos, brasil (jogo do Brasil na fase de grupos), oitavas, quartas, semifinal, final, terceiro. confronto: letra do grupo (grupos/brasil), \"1A-2B\" (oitavas) ou \"49-50\" (códigos dos jogos anteriores).",
- "possiveis_jogos_do_brasil": [
-  "M49",
-  "M51",
-  "M57",
-  "M59",
-  "M61",
-  "M62"
- ],
  "estadios": [
   {
    "uf": "RJ",

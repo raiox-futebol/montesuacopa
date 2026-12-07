@@ -1,31 +1,57 @@
 /* Monte sua Copa – lógica da página
-   Dados: data/jogos.json (calendário) e data/precos.json (preços).
-   Estado: modo (avulso | arena | selecao), jogos marcados [codigo, categoria|null] e estádio do Arena. */
+   Dados: data/jogos.json (calendário), data/precos.json (preços) e data/selecoes.json (seleções, grupos e bandeiras).
+   Estado: jogos marcados [codigo, categoria], quantidade de ingressos por jogo (1 a 10; a FIFA vende até 10 por jogo)
+   e seleção escolhida (chave ou null; nenhuma ao abrir a página).
+   O site não calcula desconto nenhum: o total é sempre a soma dos preços inteiros × quantidade. */
 
 (function () {
   'use strict';
 
   var FASE = { grupos: 'Grupos', brasil: 'Grupos', oitavas: 'Oitavas', quartas: 'Quartas', semifinal: 'Semifinal', final: 'Final', terceiro: '3º lugar' };
   var DIA = { seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', 'sáb': 'Sáb', dom: 'Dom' };
-  var FASES_ARENA = ['grupos', 'brasil', 'oitavas', 'quartas'];
-  var JOGOS_SELECAO = ['M1', 'M18', 'M34'];
-  var MODOS = [['avulso', 'Ingressos avulsos'], ['arena', 'Simular Passaporte Arena'], ['selecao', 'Simular Passaporte Seleção']];
+  // dia por extenso, sem "-feira" (usado no celular)
+  var DIA_LONGO = { seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', 'sáb': 'Sábado', dom: 'Domingo' };
+  // Ordem dos confrontos lida do Apêndice B do regulamento do sorteio (a confirmar com a tabela definitiva):
+  // a coluna de cada grupo dá, nas linhas 2, 3 e 4, o adversário da posição 1 nas rodadas 1, 2 e 3 (ex.: A1 x A3, A1 x A2, A1 x A4).
+  // Dentro de cada rodada, o jogo da posição 1 é o 1º da rodada 1 e o 2º das rodadas 2 e 3 (como o Brasil: M1, M18 e M34).
+  var OPP = { A: [3, 2, 4], B: [4, 3, 2], C: [2, 4, 3], D: [3, 2, 4], E: [4, 3, 2], F: [2, 4, 3], G: [3, 2, 4], H: [4, 3, 2] };
+  function pairsOf(g) {
+    var out = [];
+    OPP[g].forEach(function (o, r) {
+      var outros = [2, 3, 4].filter(function (p) { return p !== o; });
+      if (r === 0) out.push([1, o], outros); else out.push(outros, [1, o]);
+    });
+    return out;
+  }
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
-  var COR = { 1: '#c78800', 2: '#ad0000', 3: '#006bd6' };
+  var MAX_QTD = 10;
 
-  var estadios = [], precos = {}, estimados = {}, notas = {}, possiveis = [], jogos = {};
-  var st = { modo: 'avulso', sel: [], arena: null };
+  var estadios = [], precos = {}, estimados = {}, notas = {}, jogos = {};
+  var selecoes = {}, SLOT = {}, candidatas = [];
+  var st = { sel: [], qtd: {}, time: null };
 
-  function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  // valores sempre inteiros: sem centavos, com ponto de milhar (R$ 1.650)
+  function brl(v) { return 'R$ ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function confronto(fase, x) {
-    if (fase === 'brasil') return 'Brasil x Grupo ' + x;
-    if (fase === 'grupos') return 'Grupo ' + x + ' x Grupo ' + x;
+  function jogosDoGrupo(g) {
+    return Object.keys(jogos).filter(function (c) { return (jogos[c].fase === 'grupos' || jogos[c].fase === 'brasil') && jogos[c].x === g; })
+      .sort(function (a, b) { return +a.slice(1) - +b.slice(1); });
+  }
+  // vaga sem seleção aparece com a posição (ex.: A4)
+  function nomeVaga(v) { return SLOT[v] ? SLOT[v].nome : v; }
+
+  // os dois lados do confronto, como texto
+  function lados(codigo) {
+    var fase = jogos[codigo].fase, x = jogos[codigo].x;
+    if (fase === 'grupos' || fase === 'brasil') {
+      var i = jogosDoGrupo(x).indexOf(codigo);
+      return pairsOf(x)[i].map(function (p) { return nomeVaga(x + p); });
+    }
     var p = x.split('-'), a = p[0], b = p[1];
-    if (fase === 'oitavas') return a[0] + 'º Grupo ' + a[1] + ' x ' + b[0] + 'º Grupo ' + b[1];
-    if (fase === 'terceiro') return 'Perd. M' + a + ' x Perd. M' + b;
-    return 'Venc. M' + a + ' x Venc. M' + b;
+    if (fase === 'oitavas') return [a[0] + 'º Grupo ' + a[1], b[0] + 'º Grupo ' + b[1]];
+    if (fase === 'terceiro') return ['Perd. M' + a, 'Perd. M' + b];
+    return ['Venc. M' + a, 'Venc. M' + b];
   }
 
   function precoDe(codigo, cat) {
@@ -33,72 +59,128 @@
     var p = j && precos[j.uf] && precos[j.uf][j.fase];
     return p && cat ? p[cat - 1] : null;
   }
+  function qtdDe(codigo) { return st.qtd[codigo] || 1; }
   function entrada(codigo) {
     for (var i = 0; i < st.sel.length; i++) if (st.sel[i][0] === codigo) return st.sel[i];
     return null;
   }
-  function codigosArena(uf) {
-    var e = estadios.filter(function (x) { return x.uf === uf; })[0];
-    return e.jogos.filter(function (j) { return FASES_ARENA.indexOf(j.fase) >= 0; }).map(function (j) { return j.codigo; });
+  // jogos da seleção na fase de grupos
+  function jogosDoTime(t) {
+    var gs = jogosDoGrupo(t.grupo);
+    return gs.filter(function (c, i) { return pairsOf(t.grupo)[i].indexOf(t.posicao) >= 0; });
+  }
+  // caminho no mata-mata se terminar o grupo em 1º ou 2º: [oitavas, quartas, semifinal]
+  function depois(fase, anterior) {
+    return Object.keys(jogos).filter(function (c) { return jogos[c].fase === fase && jogos[c].x.split('-').indexOf(anterior.slice(1)) >= 0; })[0];
+  }
+  function caminho(t, pos) {
+    var o = Object.keys(jogos).filter(function (c) { return jogos[c].fase === 'oitavas' && jogos[c].x.split('-').indexOf(pos + t.grupo) >= 0; })[0];
+    var q = depois('quartas', o), s = depois('semifinal', q);
+    return [o, q, s];
+  }
+
+  /* Rota no confronto: o nome da seleção escolhida vira a "tag" dentro do texto do jogo.
+     Azul-escuro = jogo certo (fase de grupos); azul-claro = possibilidade (mata-mata).
+     Devolve o HTML do confronto. */
+  function confrontoHTML(codigo, T, c1, c2) {
+    var j = jogos[codigo], fase = j.fase, nomes = lados(codigo), marca = [false, false], certo = false;
+    if (T) {
+      if (fase === 'grupos' || fase === 'brasil') {
+        if (j.x === T.grupo) {
+          var i = jogosDoGrupo(j.x).indexOf(codigo), par = pairsOf(j.x)[i];
+          if (par.indexOf(T.posicao) >= 0) { certo = true; marca = par.map(function (p) { return p === T.posicao; }); }
+        }
+      } else {
+        var lad = j.x.split('-');
+        if (fase === 'final' || fase === 'terceiro') {
+          // a seleção chega pela semi do caminho de 1º ou do de 2º
+          lad.forEach(function (sd, k) { if (sd === c1[2].slice(1) || sd === c2[2].slice(1)) marca[k] = true; });
+          if (marca[0] && marca[1]) { nomes = ['', (fase === 'final' ? 'Venc.' : 'Perd.') + ' da outra semi']; marca = [true, false]; }
+        } else {
+          [c1, c2].forEach(function (c, k) {
+            var i = c.indexOf(codigo);
+            if (i < 0) return;
+            var chave = i === 0 ? (k ? '2' : '1') + T.grupo : c[i - 1].slice(1);
+            lad.forEach(function (sd, n) { if (sd === chave) marca[n] = true; });
+          });
+        }
+      }
+    }
+    return nomes.map(function (n, k) {
+      return marca[k] ? '<span class="tag-name' + (certo ? ' br' : '') + '">' + esc(T.nome) + '</span>' : esc(n);
+    }).join(' x ');
   }
 
   /* ---------- ações ---------- */
 
-  function setCat(codigo, cat) {
-    if (cat == null) st.sel = st.sel.filter(function (s) { return s[0] !== codigo; });
-    else if (entrada(codigo)) st.sel = st.sel.map(function (s) { return s[0] === codigo ? [codigo, cat] : s; });
+  // clique numa categoria marca o jogo; clicar de novo na mesma categoria desmarca
+  function clicarCat(codigo, cat) {
+    var en = entrada(codigo);
+    if (en && en[1] === cat) st.sel = st.sel.filter(function (s) { return s[0] !== codigo; });
+    else if (en) st.sel = st.sel.map(function (s) { return s[0] === codigo ? [codigo, cat] : s; });
     else st.sel = st.sel.concat([[codigo, cat]]);
     render();
   }
 
-  function setModo(m) {
-    st.modo = m;
-    st.arena = null;
-    st.sel = m === 'selecao' ? JOGOS_SELECAO.map(function (c) { return entrada(c) || [c, null]; }) : [];
-    render();
-  }
-
-  function setArena(uf) {
-    var anteriores = st.arena ? codigosArena(st.arena) : [];
-    var novos = codigosArena(uf);
-    var resto = st.sel.filter(function (s) { return anteriores.indexOf(s[0]) < 0 && novos.indexOf(s[0]) < 0; });
-    if (st.arena === uf) { st.arena = null; st.sel = resto; }
-    else {
-      st.arena = uf;
-      st.sel = resto.concat(novos.map(function (c) { return entrada(c) || [c, null]; }));
-    }
+  // 2º clique na seleção marcada oculta a rota
+  function setTime(k) {
+    st.time = (k && st.time !== k) ? k : null;
     render();
   }
 
   /* ---------- montagem fixa (uma vez) ---------- */
 
+  function bandeira(svg) {
+    return '<svg aria-hidden="true" viewBox="0 0 30 20" class="flag">' + svg + '</svg>';
+  }
+
+  function montarSelecoes() {
+    var n = Object.keys(selecoes).filter(function (k) { return !selecoes[k].repescagem; }).length;
+    document.getElementById('selecoes-count').textContent = n + ' de 32';
+    document.getElementById('groups').innerHTML = 'ABCDEFGH'.split('').map(function (g) {
+      var vagas = [1, 2, 3, 4].map(function (p) {
+        var t = SLOT[g + p];
+        if (!t) return '<li class="slot-empty"><b>' + g + p + '</b><span>a definir</span></li>';
+        // vaga da repescagem: clicável (a rota da vaga já existe); no lugar da bandeira, a posição
+        var marca = t.repescagem ? '<span class="po-pos" aria-hidden="true">' + g + p + '</span>' : bandeira(t.bandeira);
+        return '<li><button type="button" class="team' + (t.repescagem ? ' team-po' : '') + '" data-team="' + t.chave + '" title="' + esc(t.nome_completo) + ' · ' + g + p + '">' +
+          marca + (t.repescagem ? '<span class="po-nome"><span class="po-longo">' + esc(t.nome_completo) + '</span><span class="po-curto">' + esc(t.nome_completo.replace('Repescagem', 'Repesc.')) + '</span></span>' : '<span>' + esc(t.nome_completo) + '</span>') + '</button></li>';
+      }).join('');
+      return '<div class="group" role="group" aria-label="Grupo ' + g + '"><div class="group-name">Grupo ' + g + '</div><ul>' + vagas + '</ul></div>';
+    }).join('');
+    // as 6 seleções que disputam a repescagem (sem clique)
+    document.getElementById('po-list').innerHTML = candidatas.map(function (c) {
+      return '<li>' + bandeira(c.bandeira) + '<span>' + esc(c.nome) + '</span></li>';
+    }).join('');
+  }
+
   function montarEstadios() {
+    var opcoes = '';
+    for (var q = 1; q <= MAX_QTD; q++) opcoes += '<option value="' + q + '">' + q + '</option>';
     var html = estadios.map(function (e) {
       var linhas = e.jogos.map(function (j) {
         var p = precos[e.uf] && precos[e.uf][j.fase];
-        // Rota do Brasil: escura nos jogos certos (fase de grupos), mais clara nos possíveis (mata-mata)
-        var tag = j.fase === 'brasil' ? '<span class="tag br">Rota</span>'
-          : (possiveis.indexOf(j.codigo) >= 0 ? '<span class="tag">Rota</span>' : '');
         var info = '<div class="game-info"><div class="game-phase ph-' + j.fase + '">' + FASE[j.fase] + '</div>' +
-          (p ? '<div class="game-match">' + esc(confronto(j.fase, j.confronto)) + '</div>' : '') + tag + '</div>';
+          '<div class="game-match" data-match="' + j.codigo + '"></div></div>';
         var resto;
         if (p) {
-          var botoes = [null, 1, 2, 3].map(function (n) {
-            var dis = n != null && p[n - 1] == null;
-            return '<button type="button" class="cat' + (n ? ' c' + n : '') + '" data-code="' + j.codigo + '" data-cat="' + (n || '') + '"' +
-              (dis ? ' disabled' : '') + ' aria-label="' + (n ? 'Categoria ' + n : 'Sem seleção') + '">' + (n || '×') + '</button>';
+          var botoes = [1, 2, 3].map(function (n) {
+            var dis = p[n - 1] == null;
+            return '<button type="button" class="cat c' + n + '" data-code="' + j.codigo + '" data-cat="' + n + '"' +
+              (dis ? ' disabled' : '') + ' aria-pressed="false" aria-label="Categoria ' + n + '">' + n + '</button>';
           }).join('');
-          resto = '<div class="cats" role="group" aria-label="Categoria do ' + j.codigo + '">' + botoes + '</div>' +
+          resto = '<div class="controls"><select class="qtd" data-qtd="' + j.codigo + '" aria-label="Quantidade de ingressos do ' + j.codigo + '">' + opcoes + '</select>' +
+            '<div class="cats" role="group" aria-label="Categoria do ' + j.codigo + '">' + botoes + '</div></div>' +
             '<span class="game-price" data-price="' + j.codigo + '"></span>';
         } else {
-          resto = '<div class="no-price-box"><span><b>Preço não divulgado.</b> A FIFA ainda não informou o valor e o jogo não foi vendido.</span></div>';
+          resto = '<div class="no-price-box">Preço não divulgado</div>';
         }
         return '<div class="game' + (p ? '' : ' no-price') + '" data-game="' + j.codigo + '">' +
-          '<div class="game-sub"><b>' + j.codigo + '</b><span>' + DIA[j.dia] + ', ' + j.data + '</span></div>' + info + resto + '</div>';
+          '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
       }).join('');
       return '<section class="card city"><div class="city-body"><div class="games">' +
         '<div class="games-head"><h2>' + esc(e.cidade) + ' <span>' + esc(e.estadio) + '</span></h2>' +
-        '<span class="col-label col-cat">Categoria</span><span class="col-label col-price">Inteira</span></div>' +
+        '<span class="col-label col-qtd">Qtd.</span><span class="col-label col-cat">Categoria</span><span class="col-label col-price">Inteira</span></div>' +
         // no celular, o mapa fica recolhido acima da lista de jogos e abre ao tocar
         '<details class="map-mobile"><summary>Ver mapa do estádio</summary>' +
         '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></details>' +
@@ -139,48 +221,68 @@
   /* ---------- atualização (a cada clique) ---------- */
 
   function render() {
-    // modos
-    document.getElementById('modes').innerHTML = MODOS.map(function (m) {
-      return '<button type="button" class="pill' + (st.modo === m[0] ? ' on' : '') + '" data-mode="' + m[0] + '" aria-pressed="' + (st.modo === m[0]) + '">' + m[1] + '</button>';
-    }).join('');
-
-    // estádios do Arena
-    var arena = document.getElementById('arena');
-    arena.hidden = st.modo !== 'arena';
-    document.getElementById('arena-opts').innerHTML = estadios.map(function (e) {
-      var on = st.arena === e.uf;
-      return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-arena="' + e.uf + '" aria-pressed="' + on + '"><span>' + esc(e.nome_curto) + '</span><span class="uf">' + e.uf + '</span></button>';
-    }).join('');
+    // seleção escolhida e rota
+    var T = st.time ? selecoes[st.time] : null;
+    document.querySelectorAll('[data-team]').forEach(function (b) {
+      var on = b.getAttribute('data-team') === st.time;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    document.getElementById('clear-team').hidden = !T;
+    var c1 = [], c2 = [];
+    if (T) {
+      var certos = jogosDoTime(T);
+      c1 = caminho(T, '1'); c2 = caminho(T, '2');
+      var cid = function (c) { return jogos[c].cidade; };
+      var g = certos.map(cid);
+      var plural = /s$/.test(T.artigo || '');
+      var quem = (T.artigo ? T.artigo + ' ' : '') + T.nome;
+      var classif = plural ? 'se classificarem' : 'se classificar';
+      var R = { g1: g[0], g2: g[1], g3: g[2], o1: cid(c1[0]), q1: cid(c1[1]), s1: cid(c1[2]), o2: cid(c2[0]), q2: cid(c2[1]), s2: cid(c2[2]), f: cid('M64'),
+        se: 'Se ' + quem, se2: classif, caso: 'Caso se classifique' };
+      document.querySelectorAll('[data-rota]').forEach(function (el) { el.textContent = R[el.getAttribute('data-rota')]; });
+      document.getElementById('rota-title').textContent = 'Rota ' + T.de + ' ' + T.nome;
+      document.getElementById('rota-aria').setAttribute('aria-label', 'Fase de grupos (Grupo ' + T.grupo + ') em ' + g.join(', ') + '. Se ' + quem + ' ' + classif +
+        ' em 1º: oitavas em ' + R.o1 + ', quartas em ' + R.q1 + ' e semifinal em ' + R.s1 + '. Se ' + classif + ' em 2º: oitavas em ' + R.o2 +
+        ', quartas em ' + R.q2 + ' e semifinal em ' + R.s2 + '. Final em ' + R.f + '.');
+    } else {
+      document.getElementById('rota-title').textContent = 'Rota da seleção';
+    }
+    document.getElementById('rota-flow').hidden = !T;
+    document.getElementById('rota-mobile').hidden = !T;
+    document.getElementById('rota-empty').hidden = !!T;
 
     // linhas dos jogos
     Object.keys(jogos).forEach(function (codigo) {
       var row = document.querySelector('[data-game="' + codigo + '"]');
       if (!row) return;
-      var en = entrada(codigo), cat = en ? en[1] : null;
+      row.querySelector('[data-match]').innerHTML = confrontoHTML(codigo, T, c1, c2);
+      var en = entrada(codigo), cat = en ? en[1] : null, q = qtdDe(codigo);
       row.classList.toggle('sel', !!en);
       row.querySelectorAll('.cat').forEach(function (b) {
-        var n = b.getAttribute('data-cat') ? Number(b.getAttribute('data-cat')) : null;
-        var on = n == null ? !en : cat === n;
+        var on = cat === Number(b.getAttribute('data-cat'));
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on);
+        b.setAttribute('aria-label', 'Categoria ' + b.getAttribute('data-cat') + (on ? ' (toque de novo para desmarcar o jogo)' : ''));
       });
+      var sel = row.querySelector('.qtd');
+      if (sel) sel.value = String(q);
       var pr = row.querySelector('.game-price');
       if (pr) {
         var v = precoDe(codigo, cat);
-        pr.textContent = v != null ? brl(v) : (en ? 'Escolha' : '');
-        pr.classList.toggle('val', v != null);
+        pr.textContent = v != null ? brl(v * q) : '';
       }
     });
 
     // resumo
-    var itens = st.sel.map(function (s) { return { codigo: s[0], cat: s[1], v: precoDe(s[0], s[1]) }; })
+    var itens = st.sel.map(function (s) { var q = qtdDe(s[0]), v = precoDe(s[0], s[1]); return { codigo: s[0], cat: s[1], q: q, v: v == null ? null : v * q }; })
       .filter(function (x) { return x.v != null; });
     var total = itens.reduce(function (a, x) { return a + x.v; }, 0);
-    var n = itens.length;
-    document.getElementById('summary-head').textContent = (st.modo === 'avulso' ? '' : 'Simulação · ') +
-      (n ? n + (n === 1 ? ' jogo' : ' jogos') : 'Nenhum jogo escolhido ainda.');
+    var n = itens.length, ing = itens.reduce(function (a, x) { return a + x.q; }, 0);
+    var cabeca = n ? n + (n === 1 ? ' jogo' : ' jogos') + ' · ' + ing + (ing === 1 ? ' ingresso' : ' ingressos') : 'Nenhum jogo escolhido ainda.';
+    document.getElementById('summary-head').textContent = cabeca;
     document.getElementById('summary-list').innerHTML = itens.map(function (x) {
-      return '<li><span class="where"><b>' + x.codigo + '</b> · ' + esc(jogos[x.codigo].cidade) + ' · Cat. ' + x.cat + '</span>' +
+      return '<li><span class="where"><b>' + x.codigo + '</b> · ' + esc(jogos[x.codigo].cidade) + ' · Cat. ' + x.cat + (x.q > 1 ? ' · ' + x.q + ' ingressos' : '') + '</span>' +
         '<span class="price">' + brl(x.v) + '</span>' +
         '<button type="button" class="remove" data-remove="' + x.codigo + '" aria-label="Remover ' + x.codigo + '">' +
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></li>';
@@ -189,12 +291,8 @@
     // barra fixa do celular (o CSS só a mostra em telas estreitas)
     document.getElementById('mobile-bar').hidden = n === 0;
     document.body.classList.toggle('has-bar', n > 0);
-    document.getElementById('mb-count').textContent = n + (n === 1 ? ' jogo' : ' jogos');
+    document.getElementById('mb-count').textContent = cabeca;
     document.getElementById('mb-total').textContent = brl(total);
-    var warn = document.getElementById('warn');
-    var semCat = st.sel.some(function (s) { return !s[1]; });
-    warn.hidden = !semCat;
-    warn.textContent = semCat ? 'Escolha a categoria dos jogos marcados para ver o preço deles no total.' : '';
   }
 
   /* ---------- cliques ---------- */
@@ -202,31 +300,50 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b || b.disabled) return;
-    if (b.hasAttribute('data-mode')) setModo(b.getAttribute('data-mode'));
-    else if (b.hasAttribute('data-arena')) setArena(b.getAttribute('data-arena'));
+    if (b.hasAttribute('data-team')) setTime(b.getAttribute('data-team'));
+    else if (b.classList.contains('clear-team')) setTime(null);
     else if (b.hasAttribute('data-remove')) {
       var c = b.getAttribute('data-remove');
       st.sel = st.sel.filter(function (s) { return s[0] !== c; });
       render();
     } else if (b.hasAttribute('data-code')) {
-      var cat = b.getAttribute('data-cat');
-      setCat(b.getAttribute('data-code'), cat ? Number(cat) : null);
+      clicarCat(b.getAttribute('data-code'), Number(b.getAttribute('data-cat')));
     }
+  });
+  // quantidade de ingressos (1 a 10): guardada mesmo se o jogo for desmarcado
+  document.addEventListener('change', function (ev) {
+    var s = ev.target.closest('select[data-qtd]');
+    if (!s) return;
+    st.qtd[s.getAttribute('data-qtd')] = Number(s.value);
+    render();
   });
 
   /* ---------- início ---------- */
 
   Promise.all([
     fetch('data/jogos.json').then(function (r) { return r.json(); }),
-    fetch('data/precos.json').then(function (r) { return r.json(); })
+    fetch('data/precos.json').then(function (r) { return r.json(); }),
+    fetch('data/selecoes.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
     estadios = res[0].estadios;
-    possiveis = res[0].possiveis_jogos_do_brasil || [];
+    res[2].selecoes.forEach(function (t) { selecoes[t.chave] = t; SLOT[t.grupo + t.posicao] = t; });
+    candidatas = (res[2].repescagem_candidatas && res[2].repescagem_candidatas.lista) || [];
+    if (!candidatas.length) document.querySelector('.po').hidden = true;
     precos = res[1].precos;
     estimados = res[1].estimados || {};
     notas = res[1].notas || {};
     estadios.forEach(function (e) {
-      e.jogos.forEach(function (j) { jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase }; });
+      e.jogos.forEach(function (j) { jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto }; });
+    });
+    montarSelecoes();
+    // no celular, grupos e as 6 seleções da repescagem rolam para o lado juntos
+    var rolos = [document.querySelector('.groups-scroll'), document.querySelector('.po-scroll')], sync = false;
+    rolos.forEach(function (r, i) {
+      r.addEventListener('scroll', function () {
+        if (sync) { sync = false; return; }
+        sync = true;
+        rolos[1 - i].scrollLeft = r.scrollLeft;
+      }, { passive: true });
     });
     montarEstadios();
     montarTabelaFases();
