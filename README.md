@@ -33,7 +33,7 @@ Edite `data/precos.json`. Cada estádio (pela UF) tem as fases com `[Cat. 1, Cat
 ## Depois do sorteio (11/12)
 
 1. Em `data/selecoes.json`, troque `grupo` e `posicao` (1 a 4) de cada seleção pelos reais, incluindo as 3 vagas da repescagem (PO1–PO3). Hoje o arquivo tem só o Brasil (A1) e as outras vagas como "A definir"; a versão com grupos fictícios, usada para testes, está em `data/selecoes_ficticio.json`.
-2. Use as posições do grupo (A1, A2, A3, A4…), não os potes. A ordem dos jogos de grupo já segue a tabela oficial (`RODADAS`, no começo do `app.js`), igual para todos os grupos: rodada 1 = 1 x 2 e 3 x 4; rodada 2 = 1 x 3 e 2 x 4; rodada 3 = 1 x 4 e 2 x 3. Teste rápido: o M1 deve ser Brasil x A2.
+2. Os confrontos e horários vêm do calendário oficial da FIFA (11/12/2026), em `data/jogos.json`: cada jogo de grupo tem `selecoes` (as duas chaves de `data/selecoes.json`, na ordem oficial) e todos têm `hora`. Se a FIFA mudar algum jogo, edite ali.
 3. O calendário (`data/jogos.json`) e o chaveamento do mata-mata não mudam.
 
 ## Publicar no Vercel
@@ -55,6 +55,7 @@ Feita para depois do sorteio de 11/12 e **não deve ir ao ar antes dele**: os gr
 - Quadro "Seleções classificadas": clicar numa seleção mostra a rota; clicar de novo, ou em "Ocultar rota" (na faixa do título), oculta. As 3 vagas da repescagem também são clicáveis (posição no lugar da bandeira). Abaixo dos grupos, os 3 confrontos sorteados da repescagem (`repescagem_chaves` em `data/selecoes.json`, sem clique): Repescagem 1 = Áustria x El Salvador, 2 = Venezuela x África do Sul, 3 = Haiti x Gana. Nos confrontos dos jogos, a vaga aparece abreviada ("Repesc. 1").
 - Rota nos confrontos: o nome da seleção vira a tag dentro do texto do jogo. Azul-escuro na fase de grupos (certeza de jogo), azul-claro no mata-mata (possibilidade), no lugar de "1º Grupo X" ou "Venc. M..". Na final e no 3º lugar: "[Seleção] x Venc./Perd. da outra semi".
 - Faixa vinho do Raio-X (de borda a borda) com as capas dos posts, no topo da página; a barra roxa e o aviso vermelho do topo saíram. O aviso da M61 (Cat. 3 sem comprovante) fica logo abaixo do estádio de São Paulo.
+- Horário de cada jogo (calendário oficial, horário de Brasília) ao lado do código na lista de jogos, nas rodadas e no chaveamento.
 - Seção "Como funcionam os confrontos" (fim da página, com link para o regulamento do sorteio): quadro de um grupo com seletor (começa no A; montado a partir de `data/selecoes.json`, então acompanha o sorteio), setas da posição 1 para 2, 3 e 4, tabela das 3 rodadas (jogo da posição 1 e o outro jogo, com código, data e cidade), aviso de que a FIFA pode alterar ordem e datas, e o chaveamento do mata-mata (Apêndice A), desenhado no `app.js` (`BX`) a partir de `data/jogos.json`.
 - "Preço por jogo, por fase" e "Como funcionam os confrontos" com a faixa roxa de título, como "Seleções classificadas".
 - Topo: caixas "1 Calcule custos" e "2 Acompanhe uma seleção" no lugar do aviso de pacotes e do aviso do sorteio.
@@ -81,4 +82,4 @@ Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `s
   - pote 4 (inclui as 3 vagas da repescagem): A4, B2, C3, D4, E2, F3, G4, H2
 - Mata-mata (Apêndice A) confere com `data/jogos.json`: M49 1A x 2B, M50 1C x 2D, M51 1B x 2A, M52 1D x 2C, M53 1E x 2F, M54 1G x 2H, M55 1F x 2E, M56 1H x 2G; quartas M57 (49-50), M58 (53-54), M59 (51-52), M60 (55-56); semis M61 (57-58), M62 (59-60).
 - Estádios e jogos ficam como estão; após o sorteio a FIFA só confirma os horários.
-- Ordem dos confrontos dentro do grupo (`RODADAS` em `app.js`, tabela oficial): igual para todos os grupos, por posição no grupo — A1 x A2, A1 x A3, A1 x A4 (e 3 x 4, 2 x 4, 2 x 3). Os potes definem em que posição cada seleção cai (lista acima), mas o site só usa a posição.
+- Ordem dos confrontos dentro do grupo: vem do calendário oficial (campo `selecoes` em `data/jogos.json`). Em todos os grupos, a posição 1 enfrenta a 2, a 3 e a 4, nessa ordem (rodada 1: 1 x 2 e 3 x 4; rodada 2: 1 x 3 e 2 x 4; rodada 3: 1 x 4 e 2 x 3).

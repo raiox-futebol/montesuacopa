@@ -151,7 +151,10 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
 .game { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 2px 12px; min-height: 46px; border-radius: 10px; border: 2px solid #e4e7eb; background: #f8f9fb; }
 .game.sel { border-color: #5b3fa0; background: #efe9fb; }
-.game-sub { flex: 0 0 76px; display: flex; flex-direction: column; line-height: 1.25; font-size: 13px; color: #52606d; }
+/* código e hora na 1ª linha, data na 2ª */
+.game-sub { flex: 0 0 76px; display: flex; flex-wrap: wrap; align-content: center; column-gap: 6px; line-height: 1.25; font-size: 13px; color: #52606d; }
+.game-hora { order: 1; font-weight: 600; color: #3e4c59; }
+.game-date { order: 2; flex-basis: 100%; }
 .game-sub b { color: #1f2933; }
 .game-info { flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 .game-phase { flex: none; width: 84px; text-align: center; padding: 3px 6px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.25; }
@@ -360,7 +363,11 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   /* 1ª linha: M4 · Sexta · 25/06 e a fase à direita; 2ª: o confronto; 3ª: quantidade, categorias e preço */
   .game { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "sub phase" "match match" "ctl price"; align-items: center; gap: 6px 8px; padding: 8px 10px 10px; }
   .game-info { display: contents; }
-  .game-sub { grid-area: sub; flex-direction: row; align-items: baseline; gap: 6px; font-size: 13px; }
+  /* M1 · Quinta · 24/06 · 16:00 */
+  .game-sub { grid-area: sub; flex-direction: row; flex-wrap: nowrap; align-items: baseline; gap: 6px; font-size: 13px; }
+  .game-date { order: 1; flex-basis: auto; }
+  .game-hora { order: 2; font-weight: 400; color: #52606d; }
+  .game-hora::before { content: "·"; margin-right: 6px; color: #9aa5b1; }
   .game-code { font-size: 14px; }
   .game-date { display: flex; gap: 6px; color: #52606d; }
   .game-code::after, .d-longo::after { content: "·"; margin-left: 6px; color: #9aa5b1; font-weight: 400; }

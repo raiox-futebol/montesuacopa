@@ -11,14 +11,7 @@
   var DIA = { seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', 'sáb': 'Sáb', dom: 'Dom' };
   // dia por extenso, sem "-feira" (usado no celular)
   var DIA_LONGO = { seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', 'sáb': 'Sábado', dom: 'Domingo' };
-  // Ordem dos confrontos (tabela oficial do regulamento do sorteio), igual para todos os grupos, por posição no grupo:
-  // rodada 1: 1 x 2 e 3 x 4; rodada 2: 1 x 3 e 2 x 4; rodada 3: 1 x 4 e 2 x 3.
-  // As posições (A1, A2...) são as do grupo, não os potes: é o que vai em "posicao" no data/selecoes.json.
-  // Dentro de cada rodada, o jogo da posição 1 é o 1º da rodada 1 e o 2º das rodadas 2 e 3 (como o Brasil: M1, M18 e M34).
-  var RODADAS = [[[1, 2], [3, 4]], [[2, 4], [1, 3]], [[2, 3], [1, 4]]];
-  function pairsOf() {
-    return RODADAS[0].concat(RODADAS[1], RODADAS[2]);
-  }
+  // Confrontos da fase de grupos: vêm prontos do calendário oficial da FIFA (campo "selecoes" em data/jogos.json).
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
   var MAX_QTD = 10;
 
@@ -35,17 +28,15 @@
     return Object.keys(jogos).filter(function (c) { return (jogos[c].fase === 'grupos' || jogos[c].fase === 'brasil') && jogos[c].x === g; })
       .sort(function (a, b) { return +a.slice(1) - +b.slice(1); });
   }
-  // vaga sem seleção aparece com a posição (ex.: A4)
   // nos confrontos, "Repescagem 1" vira "Repesc. 1" para não quebrar a linha
   function curto(nome) { return nome.replace('Repescagem', 'Repesc.'); }
-  function nomeVaga(v) { return SLOT[v] ? curto(SLOT[v].nome) : v; }
+  function nomeSel(k) { return selecoes[k] ? curto(selecoes[k].nome) : k; }
 
   // os dois lados do confronto, como texto
   function lados(codigo) {
     var fase = jogos[codigo].fase, x = jogos[codigo].x;
     if (fase === 'grupos' || fase === 'brasil') {
-      var i = jogosDoGrupo(x).indexOf(codigo);
-      return pairsOf(x)[i].map(function (p) { return nomeVaga(x + p); });
+      return jogos[codigo].sel.map(nomeSel);
     }
     var p = x.split('-'), a = p[0], b = p[1];
     if (fase === 'oitavas') return [a[0] + 'º Grupo ' + a[1], b[0] + 'º Grupo ' + b[1]];
@@ -65,8 +56,7 @@
   }
   // jogos da seleção na fase de grupos
   function jogosDoTime(t) {
-    var gs = jogosDoGrupo(t.grupo);
-    return gs.filter(function (c, i) { return pairsOf(t.grupo)[i].indexOf(t.posicao) >= 0; });
+    return jogosDoGrupo(t.grupo).filter(function (c) { return jogos[c].sel.indexOf(t.chave) >= 0; });
   }
   // caminho no mata-mata se terminar o grupo em 1º ou 2º: [oitavas, quartas, semifinal]
   function depois(fase, anterior) {
@@ -86,8 +76,7 @@
     if (T) {
       if (fase === 'grupos' || fase === 'brasil') {
         if (j.x === T.grupo) {
-          var i = jogosDoGrupo(j.x).indexOf(codigo), par = pairsOf(j.x)[i];
-          if (par.indexOf(T.posicao) >= 0) { certo = true; marca = par.map(function (p) { return p === T.posicao; }); }
+          if (j.sel.indexOf(T.chave) >= 0) { certo = true; marca = j.sel.map(function (k) { return k === T.chave; }); }
         }
       } else {
         var lad = j.x.split('-');
@@ -180,7 +169,7 @@
           resto = '<div class="no-price-box">Preço não divulgado</div>';
         }
         return '<div class="game' + (p ? '' : ' no-price') + '" data-game="' + j.codigo + '">' +
-          '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
+          '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-hora">' + j.hora + '</span><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
       }).join('');
       // no celular, cada estádio começa recolhido (só o título); tocar no título abre e fecha a seção inteira,
       // incluindo o aviso vermelho do estádio, que fica no fim do card, quando houver (avisos_estadio em data/precos.json)
@@ -207,7 +196,7 @@
 
   /* ---------- Como funcionam os confrontos ---------- */
 
-  var DIA_DATA = {}; // código do jogo → "Qui, 24/06 · Rio de Janeiro"
+  var DIA_DATA = {}; // código do jogo → "Qui, 24/06 · 16:00 · Rio de Janeiro"
   function montarOrdem() {
     var g = grupoOrdem, box = document.getElementById('ordem-box');
     box.setAttribute('aria-label', 'Grupo ' + g);
@@ -217,14 +206,16 @@
       var marca = (t && t.bandeira) ? bandeira(t.bandeira) : '<span class="flag-vazia" aria-hidden="true"></span>';
       return '<li><b>' + g + p + '</b>' + marca + '<span>' + esc(t ? t.nome_completo : 'A definir') + '</span></li>';
     }).join('');
-    var gs = jogosDoGrupo(g), prs = pairsOf();
+    // os 6 jogos do grupo, em ordem de código, formam as 3 rodadas (2 jogos cada); confrontos do calendário oficial
+    var gs = jogosDoGrupo(g);
+    var pos = function (k) { return selecoes[k] ? g + selecoes[k].posicao : '?'; };
     document.getElementById('rodadas').innerHTML = [0, 1, 2].map(function (r) {
-      // a 1ª coluna é sempre o jogo da posição 1
-      var js = [r * 2, r * 2 + 1].map(function (i) { return { c: gs[i], par: prs[i] }; })
-        .sort(function (a, b) { return (b.par.indexOf(1) >= 0) - (a.par.indexOf(1) >= 0); });
+      // a 1ª coluna é sempre o jogo da seleção da posição 1
+      var js = [gs[r * 2], gs[r * 2 + 1]].map(function (c) { return { c: c, sel: jogos[c].sel }; })
+        .sort(function (a, b) { return (b.sel.some(function (k) { return pos(k) === g + '1'; })) - (a.sel.some(function (k) { return pos(k) === g + '1'; })); });
       return '<div class="rodada"><span class="rodada-n">' + (r + 1) + 'ª rodada</span>' + js.map(function (x) {
-        return '<div class="rodada-jogo"><b>' + g + x.par[0] + ' x ' + g + x.par[1] + '</b><span class="rj-nomes">' +
-          x.par.map(function (p) { return esc(nomeVaga(g + p)); }).join(' x ') + '</span><span class="rj-info">' + x.c + ' · ' + DIA_DATA[x.c] + '</span></div>';
+        return '<div class="rodada-jogo"><b>' + x.sel.map(pos).join(' x ') + '</b><span class="rj-nomes">' +
+          x.sel.map(function (k) { return esc(nomeSel(k)); }).join(' x ') + '</span><span class="rj-info">' + x.c + ' · ' + DIA_DATA[x.c] + '</span></div>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -241,7 +232,7 @@
       if (j.fase === 'oitavas') label = lad.map(function (t) { return t[0] + 'º ' + t[1]; }).join(' x ');
       else if (j.fase === 'terceiro') label = 'Perd. M' + lad[0] + ' x Perd. M' + lad[1];
       else label = 'Venc. M' + lad[0] + ' x Venc. M' + lad[1];
-      var cab = c + (j.fase === 'final' ? ' · Final' : j.fase === 'terceiro' ? ' · 3º lugar' : '');
+      var cab = c + ' · ' + j.hora + (j.fase === 'final' ? ' · Final' : j.fase === 'terceiro' ? ' · 3º lugar' : '');
       return '<div class="chave-jogo ch-' + j.fase + '" style="left:' + BX[c][0] + 'px;top:' + (BX[c][1] - 5) + 'px">' +
         '<span>' + cab + '</span><b>' + label + '</b><span>' + j.data + ' · ' + esc(j.cidade) + '</span></div>';
     }).join('');
@@ -398,8 +389,8 @@
     avisos = res[1].avisos_estadio || {};
     estadios.forEach(function (e) {
       e.jogos.forEach(function (j) {
-        jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data };
-        DIA_DATA[j.codigo] = DIA[j.dia] + ', ' + j.data + ' · ' + e.cidade;
+        jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data, hora: j.hora, sel: j.selecoes || [] };
+        DIA_DATA[j.codigo] = DIA[j.dia] + ', ' + j.data + ' · ' + j.hora + ' · ' + e.cidade;
       });
     });
     montarSelecoes();

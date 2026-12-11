@@ -1,5 +1,5 @@
 {
- "_leia": "Calendário e confrontos. fase: grupos, brasil (jogo do Brasil na fase de grupos), oitavas, quartas, semifinal, final, terceiro. confronto: letra do grupo (grupos/brasil), \"1A-2B\" (oitavas) ou \"49-50\" (códigos dos jogos anteriores).",
+ "_leia": "Calendário e confrontos (calendário oficial da FIFA de 11/12/2026). fase: grupos, brasil (jogo do Brasil na fase de grupos), oitavas, quartas, semifinal, final, terceiro. confronto: letra do grupo (grupos/brasil), \"1A-2B\" (oitavas) ou \"49-50\" (códigos dos jogos anteriores). selecoes (só fase de grupos): as duas seleções do jogo, pelas chaves de data/selecoes.json, na ordem oficial (PO1–PO3 = vagas da repescagem). hora: horário local de início (todos os estádios no horário de Brasília). A FIFA pode alterar confrontos, datas e horários.",
  "estadios": [
   {
    "uf": "RJ",
@@ -13,63 +13,96 @@
      "data": "24/06",
      "dia": "qui",
      "fase": "brasil",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "16:00",
+     "selecoes": [
+      "BRA",
+      "NZL"
+     ]
     },
     {
      "codigo": "M8",
      "data": "26/06",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "21:00",
+     "selecoes": [
+      "CAN",
+      "CHN"
+     ]
     },
     {
      "codigo": "M21",
      "data": "30/06",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "21:00",
+     "selecoes": [
+      "ARG",
+      "AUS"
+     ]
     },
     {
      "codigo": "M30",
      "data": "03/07",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "20:00",
+     "selecoes": [
+      "JPN",
+      "NED"
+     ]
     },
     {
      "codigo": "M36",
      "data": "05/07",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "16:00",
+     "selecoes": [
+      "DEN",
+      "ENG"
+     ]
     },
     {
      "codigo": "M44",
      "data": "07/07",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "17:00",
+     "selecoes": [
+      "JAM",
+      "FRA"
+     ]
     },
     {
      "codigo": "M58",
      "data": "16/07",
      "dia": "sex",
      "fase": "quartas",
-     "confronto": "53-54"
+     "confronto": "53-54",
+     "hora": "16:00"
     },
     {
      "codigo": "M62",
      "data": "21/07",
      "dia": "qua",
      "fase": "semifinal",
-     "confronto": "59-60"
+     "confronto": "59-60",
+     "hora": "16:00"
     },
     {
      "codigo": "M64",
      "data": "25/07",
      "dia": "dom",
      "fase": "final",
-     "confronto": "61-62"
+     "confronto": "61-62",
+     "hora": "16:00"
     }
    ]
   },
@@ -85,70 +118,104 @@
      "data": "25/06",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "16:00",
+     "selecoes": [
+      "ENG",
+      "MAR"
+     ]
     },
     {
      "codigo": "M12",
      "data": "27/06",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "18:00",
+     "selecoes": [
+      "CMR",
+      "JAM"
+     ]
     },
     {
      "codigo": "M18",
      "data": "29/06",
      "dia": "ter",
      "fase": "brasil",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "20:00",
+     "selecoes": [
+      "BRA",
+      "PRK"
+     ]
     },
     {
      "codigo": "M24",
      "data": "01/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "17:00",
+     "selecoes": [
+      "CAN",
+      "ITA"
+     ]
     },
     {
      "codigo": "M32",
      "data": "04/07",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "16:00",
+     "selecoes": [
+      "USA",
+      "IRL"
+     ]
     },
     {
      "codigo": "M46",
      "data": "08/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "16:00",
+     "selecoes": [
+      "ALG",
+      "JPN"
+     ]
     },
     {
      "codigo": "M52",
      "data": "11/07",
      "dia": "dom",
      "fase": "oitavas",
-     "confronto": "1D-2C"
+     "confronto": "1D-2C",
+     "hora": "17:00"
     },
     {
      "codigo": "M60",
      "data": "17/07",
      "dia": "sáb",
      "fase": "quartas",
-     "confronto": "55-56"
+     "confronto": "55-56",
+     "hora": "13:00"
     },
     {
      "codigo": "M61",
      "data": "20/07",
      "dia": "ter",
      "fase": "semifinal",
-     "confronto": "57-58"
+     "confronto": "57-58",
+     "hora": "16:00"
     },
     {
      "codigo": "M63",
      "data": "24/07",
      "dia": "sáb",
      "fase": "terceiro",
-     "confronto": "61-62"
+     "confronto": "61-62",
+     "hora": "16:00"
     }
    ]
   },
@@ -164,49 +231,80 @@
      "data": "25/06",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "13:00",
+     "selecoes": [
+      "COL",
+      "DEN"
+     ]
     },
     {
      "codigo": "M10",
      "data": "27/06",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "21:00",
+     "selecoes": [
+      "KOR",
+      "NOR"
+     ]
     },
     {
      "codigo": "M22",
      "data": "01/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "14:00",
+     "selecoes": [
+      "ESP",
+      "MWI"
+     ]
     },
     {
      "codigo": "M34",
      "data": "04/07",
      "dia": "dom",
      "fase": "brasil",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "19:00",
+     "selecoes": [
+      "PO1",
+      "BRA"
+     ]
     },
     {
      "codigo": "M40",
      "data": "06/07",
      "dia": "ter",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "20:00",
+     "selecoes": [
+      "CHN",
+      "ITA"
+     ]
     },
     {
      "codigo": "M47",
      "data": "08/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "21:00",
+     "selecoes": [
+      "SWE",
+      "USA"
+     ]
     },
     {
      "codigo": "M56",
      "data": "13/07",
      "dia": "ter",
      "fase": "oitavas",
-     "confronto": "1H-2G"
+     "confronto": "1H-2G",
+     "hora": "18:00"
     }
    ]
   },
@@ -222,63 +320,96 @@
      "data": "26/06",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "12:30",
+     "selecoes": [
+      "ITA",
+      "PO2"
+     ]
     },
     {
      "codigo": "M13",
      "data": "28/06",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "15:00",
+     "selecoes": [
+      "NED",
+      "ALG"
+     ]
     },
     {
      "codigo": "M25",
      "data": "02/07",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "16:00",
+     "selecoes": [
+      "GER",
+      "KOR"
+     ]
     },
     {
      "codigo": "M31",
      "data": "04/07",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "13:00",
+     "selecoes": [
+      "SWE",
+      "PHI"
+     ]
     },
     {
      "codigo": "M39",
      "data": "06/07",
      "dia": "ter",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "20:00",
+     "selecoes": [
+      "PO2",
+      "CAN"
+     ]
     },
     {
      "codigo": "M45",
      "data": "08/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "16:00",
+     "selecoes": [
+      "MEX",
+      "NED"
+     ]
     },
     {
      "codigo": "M49",
      "data": "10/07",
      "dia": "sáb",
      "fase": "oitavas",
-     "confronto": "1A-2B"
+     "confronto": "1A-2B",
+     "hora": "20:00"
     },
     {
      "codigo": "M55",
      "data": "13/07",
      "dia": "ter",
      "fase": "oitavas",
-     "confronto": "1F-2E"
+     "confronto": "1F-2E",
+     "hora": "14:00"
     },
     {
      "codigo": "M59",
      "data": "17/07",
      "dia": "sáb",
      "fase": "quartas",
-     "confronto": "51-52"
+     "confronto": "51-52",
+     "hora": "17:00"
     }
    ]
   },
@@ -294,56 +425,88 @@
      "data": "26/06",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "15:00",
+     "selecoes": [
+      "ESP",
+      "AUS"
+     ]
     },
     {
      "codigo": "M14",
      "data": "28/06",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "18:00",
+     "selecoes": [
+      "JPN",
+      "MEX"
+     ]
     },
     {
      "codigo": "M19",
      "data": "30/06",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "18:00",
+     "selecoes": [
+      "ENG",
+      "COL"
+     ]
     },
     {
      "codigo": "M27",
      "data": "02/07",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "13:00",
+     "selecoes": [
+      "JAM",
+      "ISL"
+     ]
     },
     {
      "codigo": "M37",
      "data": "05/07",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "19:00",
+     "selecoes": [
+      "ARG",
+      "ESP"
+     ]
     },
     {
      "codigo": "M42",
      "data": "07/07",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "14:00",
+     "selecoes": [
+      "NOR",
+      "GER"
+     ]
     },
     {
      "codigo": "M51",
      "data": "11/07",
      "dia": "dom",
      "fase": "oitavas",
-     "confronto": "1B-2A"
+     "confronto": "1B-2A",
+     "hora": "13:00"
     },
     {
      "codigo": "M57",
      "data": "16/07",
      "dia": "sex",
      "fase": "quartas",
-     "confronto": "49-50"
+     "confronto": "49-50",
+     "hora": "20:00"
     }
    ]
   },
@@ -359,49 +522,80 @@
      "data": "26/06",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "18:00",
+     "selecoes": [
+      "MWI",
+      "ARG"
+     ]
     },
     {
      "codigo": "M15",
      "data": "28/06",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "21:00",
+     "selecoes": [
+      "USA",
+      "PHI"
+     ]
     },
     {
      "codigo": "M20",
      "data": "30/06",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "15:00",
+     "selecoes": [
+      "DEN",
+      "MAR"
+     ]
     },
     {
      "codigo": "M28",
      "data": "03/07",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "16:00",
+     "selecoes": [
+      "FRA",
+      "CMR"
+     ]
     },
     {
      "codigo": "M38",
      "data": "05/07",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "C"
+     "confronto": "C",
+     "hora": "19:00",
+     "selecoes": [
+      "AUS",
+      "MWI"
+     ]
     },
     {
      "codigo": "M48",
      "data": "08/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "21:00",
+     "selecoes": [
+      "PHI",
+      "IRL"
+     ]
     },
     {
      "codigo": "M53",
      "data": "12/07",
      "dia": "seg",
      "fase": "oitavas",
-     "confronto": "1E-2F"
+     "confronto": "1E-2F",
+     "hora": "16:00"
     }
    ]
   },
@@ -417,49 +611,80 @@
      "data": "25/06",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "20:00",
+     "selecoes": [
+      "PRK",
+      "PO1"
+     ]
     },
     {
      "codigo": "M11",
      "data": "27/06",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "15:30",
+     "selecoes": [
+      "FRA",
+      "ISL"
+     ]
     },
     {
      "codigo": "M16",
      "data": "29/06",
      "dia": "ter",
      "fase": "grupos",
-     "confronto": "H"
+     "confronto": "H",
+     "hora": "16:00",
+     "selecoes": [
+      "IRL",
+      "SWE"
+     ]
     },
     {
      "codigo": "M26",
      "data": "02/07",
      "dia": "sex",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "19:00",
+     "selecoes": [
+      "NOR",
+      "PO3"
+     ]
     },
     {
      "codigo": "M33",
      "data": "04/07",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "19:00",
+     "selecoes": [
+      "NZL",
+      "PRK"
+     ]
     },
     {
      "codigo": "M43",
      "data": "07/07",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "F"
+     "confronto": "F",
+     "hora": "17:00",
+     "selecoes": [
+      "ISL",
+      "CMR"
+     ]
     },
     {
      "codigo": "M54",
      "data": "12/07",
      "dia": "seg",
      "fase": "oitavas",
-     "confronto": "1G-2H"
+     "confronto": "1G-2H",
+     "hora": "20:00"
     }
    ]
   },
@@ -475,49 +700,80 @@
      "data": "27/06",
      "dia": "dom",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "12:30",
+     "selecoes": [
+      "GER",
+      "PO3"
+     ]
     },
     {
      "codigo": "M17",
      "data": "29/06",
      "dia": "ter",
      "fase": "grupos",
-     "confronto": "A"
+     "confronto": "A",
+     "hora": "13:00",
+     "selecoes": [
+      "PO1",
+      "NZL"
+     ]
     },
     {
      "codigo": "M23",
      "data": "01/07",
      "dia": "qui",
      "fase": "grupos",
-     "confronto": "D"
+     "confronto": "D",
+     "hora": "20:00",
+     "selecoes": [
+      "PO2",
+      "CHN"
+     ]
     },
     {
      "codigo": "M29",
      "data": "03/07",
      "dia": "sáb",
      "fase": "grupos",
-     "confronto": "G"
+     "confronto": "G",
+     "hora": "13:00",
+     "selecoes": [
+      "ALG",
+      "MEX"
+     ]
     },
     {
      "codigo": "M35",
      "data": "05/07",
      "dia": "seg",
      "fase": "grupos",
-     "confronto": "B"
+     "confronto": "B",
+     "hora": "16:00",
+     "selecoes": [
+      "MAR",
+      "COL"
+     ]
     },
     {
      "codigo": "M41",
      "data": "07/07",
      "dia": "qua",
      "fase": "grupos",
-     "confronto": "E"
+     "confronto": "E",
+     "hora": "14:00",
+     "selecoes": [
+      "PO3",
+      "KOR"
+     ]
     },
     {
      "codigo": "M50",
      "data": "10/07",
      "dia": "sáb",
      "fase": "oitavas",
-     "confronto": "1C-2D"
+     "confronto": "1C-2D",
+     "hora": "16:00"
     }
    ]
   }
