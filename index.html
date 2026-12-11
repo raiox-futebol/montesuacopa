@@ -155,35 +155,13 @@
     </div>
   </section>
 
-  <!-- Como funcionam os confrontos: ordem dos jogos de grupo (pela posição no grupo) e chaveamento do mata-mata.
-       O quadro do grupo e as rodadas são montados pelo app.js com os dados de data/selecoes.json. -->
-  <section class="card confrontos" aria-label="Como funcionam os confrontos">
-    <div class="sec-bar"><h2>Como funcionam os confrontos</h2></div>
+  <!-- Chaveamento do mata-mata (Apêndice A do regulamento), desenhado pelo app.js a partir de data/jogos.json. -->
+  <section class="card confrontos" aria-label="Chaveamento do mata-mata">
+    <div class="sec-bar"><h2>Chaveamento do mata-mata</h2></div>
     <div class="confrontos-body">
       <p>De acordo com o <a href="https://digitalhub.fifa.com/asset/4fb32762-7cb6-408e-8a62-a434220a8548/DRAW-PROCEDURES-for-the-fifa-women-s-world-cup-2027.pdf">regulamento do sorteio da FIFA</a>.</p>
-      <div class="conf-part">
-        <h3>Ordem dos jogos na fase de grupos</h3>
-        <p>A ordem é a mesma em todos os grupos e depende só da posição de cada seleção no grupo: a seleção da posição 1 enfrenta a 2, depois a 3 e por fim a 4.<br>Escolha um grupo para ver os jogos dele:</p>
-        <div class="ordem">
-          <div class="ordem-grupo">
-            <div class="ordem-setas" aria-hidden="true">
-              <svg width="48" height="208" viewBox="0 0 48 208"><path d="M48 57 C 26 57, 26 101, 44 101"/><path class="f" d="M40 97 L48 101 L40 105 Z"/><path d="M48 57 C 14 57, 14 145, 44 145"/><path class="f" d="M40 141 L48 145 L40 149 Z"/><path d="M48 57 C 2 57, 2 189, 44 189"/><path class="f" d="M40 185 L48 189 L40 193 Z"/></svg>
-              <span style="left: 22px; top: 70px">1</span><span style="left: 13px; top: 92px">2</span><span style="left: 4px; top: 114px">3</span>
-            </div>
-            <div class="ordem-box" role="group" id="ordem-box" aria-label="Grupo A">
-              <select id="ordem-grupo" aria-label="Escolher grupo"></select>
-              <ul id="ordem-lista"></ul>
-            </div>
-          </div>
-          <div class="rodadas">
-            <div class="rodadas-head"><span></span><span>Jogo do cabeça-de-chave</span><span>Outro jogo da rodada</span></div>
-            <div id="rodadas"></div>
-          </div>
-        </div>
-      </div>
       <p class="conf-aviso" role="note"><b>Atenção:</b> a FIFA se reserva o direito de alterar a ordem, as datas e os horários dos confrontos.</p>
       <div class="conf-part">
-        <h3>Chaveamento do mata-mata</h3>
         <p>1º e 2º de cada grupo avançam às oitavas.</p>
         <p class="swipe-hint">Arraste o chaveamento para o lado →</p>
         <div class="chave-scroll"><div class="chave" id="chave">

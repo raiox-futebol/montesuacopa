@@ -198,34 +198,12 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .phases-head .legend { color: #e4dcf7; }
 .phases-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
 
-/* Como funcionam os confrontos */
+/* Chaveamento do mata-mata */
 .confrontos-body { padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 20px; }
 .confrontos-body > p, .conf-part p { margin: 0; font-size: 14px; line-height: 1.5; color: #3e4c59; }
 .conf-part { display: flex; flex-direction: column; gap: 12px; }
 .conf-part h3 { margin: 0; font-size: 16px; color: #2e1d5c; }
 .conf-aviso { margin: 0; background: #f8f9fb; border: 1px solid #e4e7eb; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; color: #3e4c59; }
-.ordem { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; }
-.ordem-grupo { flex: none; display: flex; align-items: flex-start; }
-.ordem-setas { position: relative; width: 48px; height: 208px; flex: none; }
-.ordem-setas svg { position: absolute; inset: 0; }
-.ordem-setas path { fill: none; stroke: #5b3fa0; stroke-width: 2; }
-.ordem-setas path.f { fill: #5b3fa0; stroke: none; }
-.ordem-setas span { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #5b3fa0; color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.ordem-box { width: 190px; display: flex; flex-direction: column; gap: 6px; }
-.ordem-box select { height: 30px; margin-bottom: 2px; border-radius: 6px; border: none; background: #2e1d5c; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; text-align: center; text-align-last: center; cursor: pointer; }
-.ordem-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.ordem-box li { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #e4e7eb; background: #fff; font-size: 12px; font-weight: 700; color: #1f2933; }
-.ordem-box li b { flex: none; width: 22px; font-size: 11px; color: #5b3fa0; }
-.flag-vazia { flex: none; width: 30px; height: 20px; border-radius: 3px; background: #e4e7eb; }
-.rodadas { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-#rodadas { display: flex; flex-direction: column; gap: 8px; }
-.rodadas-head, .rodada { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 8px; }
-.rodadas-head { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
-.rodada-n { display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #2e1d5c; }
-.rodada-jogo { border-radius: 8px; border: 1.5px solid #e4e7eb; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
-.rodada-jogo b { font-size: 12px; color: #5b3fa0; }
-.rj-nomes { font-size: 14px; font-weight: 700; color: #1f2933; }
-.rj-info { font-size: 12px; color: #616e7c; }
 .chave-scroll { overflow-x: auto; }
 .chave { position: relative; width: 1200px; height: 356px; }
 .chave svg { position: absolute; inset: 0; }
@@ -324,15 +302,6 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .phases-head h2, .sec-bar h2 { font-size: 19px; }
   .phases-body { padding: 14px 12px 16px; }
   .confrontos-body { padding: 14px 12px 18px; gap: 16px; }
-  /* ordem dos jogos: quadro do grupo em cima, rodadas embaixo */
-  .ordem { flex-direction: column; gap: 14px; }
-  .ordem-grupo { align-self: center; }
-  .rodadas { flex: none; width: 100%; }
-  .rodadas-head { display: none; }
-  .rodada { grid-template-columns: 1fr 1fr; }
-  .rodada-n { grid-column: 1 / -1; }
-  .rj-nomes { font-size: 13px; }
-  .rj-info { font-size: 11px; }
 
   /* Faixa Raio-X: título menor numa linha, texto quebra, botões menores; capas embaixo, rolando para o lado */
   .raiox { padding: 18px 0; gap: 14px; }

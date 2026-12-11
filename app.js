@@ -18,7 +18,6 @@
   var estadios = [], precos = {}, estimados = {}, notas = {}, avisos = {}, jogos = {};
   var selecoes = {}, SLOT = {}, chavesPO = [];
   var st = { sel: [], qtd: {}, time: null };
-  var grupoOrdem = 'A'; // grupo mostrado em "Como funcionam os confrontos"
 
   // valores sempre inteiros: sem centavos, com ponto de milhar (R$ 1.650)
   function brl(v) { return 'R$ ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -194,31 +193,7 @@
     return '<svg role="img" aria-label="valor estimado" viewBox="0 0 16 16" class="ic ic-' + tam + '"><circle cx="8" cy="8" r="8" fill="#f5b700"/><path d="M8 3.6V9" stroke="#1f2933" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#1f2933"/></svg>';
   }
 
-  /* ---------- Como funcionam os confrontos ---------- */
-
-  var DIA_DATA = {}; // código do jogo → "Qui, 24/06 · 16:00 · Rio de Janeiro"
-  function montarOrdem() {
-    var g = grupoOrdem, box = document.getElementById('ordem-box');
-    box.setAttribute('aria-label', 'Grupo ' + g);
-    document.getElementById('ordem-lista').innerHTML = [1, 2, 3, 4].map(function (p) {
-      var t = SLOT[g + p];
-      // vaga sem bandeira (repescagem ou "A definir"): retângulo cinza no lugar
-      var marca = (t && t.bandeira) ? bandeira(t.bandeira) : '<span class="flag-vazia" aria-hidden="true"></span>';
-      return '<li><b>' + g + p + '</b>' + marca + '<span>' + esc(t ? t.nome_completo : 'A definir') + '</span></li>';
-    }).join('');
-    // os 6 jogos do grupo, em ordem de código, formam as 3 rodadas (2 jogos cada); confrontos do calendário oficial
-    var gs = jogosDoGrupo(g);
-    var pos = function (k) { return selecoes[k] ? g + selecoes[k].posicao : '?'; };
-    document.getElementById('rodadas').innerHTML = [0, 1, 2].map(function (r) {
-      // a 1ª coluna é sempre o jogo da seleção da posição 1
-      var js = [gs[r * 2], gs[r * 2 + 1]].map(function (c) { return { c: c, sel: jogos[c].sel }; })
-        .sort(function (a, b) { return (b.sel.some(function (k) { return pos(k) === g + '1'; })) - (a.sel.some(function (k) { return pos(k) === g + '1'; })); });
-      return '<div class="rodada"><span class="rodada-n">' + (r + 1) + 'ª rodada</span>' + js.map(function (x) {
-        return '<div class="rodada-jogo"><b>' + x.sel.map(pos).join(' x ') + '</b><span class="rj-nomes">' +
-          x.sel.map(function (k) { return esc(nomeSel(k)); }).join(' x ') + '</span><span class="rj-info">' + x.c + ' · ' + DIA_DATA[x.c] + '</span></div>';
-      }).join('') + '</div>';
-    }).join('');
-  }
+  /* ---------- Chaveamento do mata-mata ---------- */
 
   // chaveamento (Apêndice A do regulamento): posição de cada jogo no desenho [x, centro y]
   var BX = { M49: [0, 40], M50: [0, 120], M53: [0, 200], M54: [0, 280], M57: [176, 80], M58: [176, 240], M61: [352, 160],
@@ -390,7 +365,6 @@
     estadios.forEach(function (e) {
       e.jogos.forEach(function (j) {
         jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data, hora: j.hora, sel: j.selecoes || [] };
-        DIA_DATA[j.codigo] = DIA[j.dia] + ', ' + j.data + ' · ' + j.hora + ' · ' + e.cidade;
       });
     });
     montarSelecoes();
@@ -405,10 +379,6 @@
     });
     montarEstadios();
     montarTabelaFases();
-    var selG = document.getElementById('ordem-grupo');
-    selG.innerHTML = 'ABCDEFGH'.split('').map(function (g) { return '<option value="' + g + '">Grupo ' + g + '</option>'; }).join('');
-    selG.addEventListener('change', function () { grupoOrdem = selG.value; montarOrdem(); });
-    montarOrdem();
     montarChave();
     render();
   }).catch(function () {
