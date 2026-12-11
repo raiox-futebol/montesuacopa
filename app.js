@@ -11,24 +11,21 @@
   var DIA = { seg: 'Seg', ter: 'Ter', qua: 'Qua', qui: 'Qui', sex: 'Sex', 'sáb': 'Sáb', dom: 'Dom' };
   // dia por extenso, sem "-feira" (usado no celular)
   var DIA_LONGO = { seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', 'sáb': 'Sábado', dom: 'Domingo' };
-  // Ordem dos confrontos lida do Apêndice B do regulamento do sorteio (a confirmar com a tabela definitiva):
-  // a coluna de cada grupo dá, nas linhas 2, 3 e 4, o adversário da posição 1 nas rodadas 1, 2 e 3 (ex.: A1 x A3, A1 x A2, A1 x A4).
+  // Ordem dos confrontos (tabela oficial do regulamento do sorteio), igual para todos os grupos, por posição no grupo:
+  // rodada 1: 1 x 2 e 3 x 4; rodada 2: 1 x 3 e 2 x 4; rodada 3: 1 x 4 e 2 x 3.
+  // As posições (A1, A2...) são as do grupo, não os potes: é o que vai em "posicao" no data/selecoes.json.
   // Dentro de cada rodada, o jogo da posição 1 é o 1º da rodada 1 e o 2º das rodadas 2 e 3 (como o Brasil: M1, M18 e M34).
-  var OPP = { A: [3, 2, 4], B: [4, 3, 2], C: [2, 4, 3], D: [3, 2, 4], E: [4, 3, 2], F: [2, 4, 3], G: [3, 2, 4], H: [4, 3, 2] };
-  function pairsOf(g) {
-    var out = [];
-    OPP[g].forEach(function (o, r) {
-      var outros = [2, 3, 4].filter(function (p) { return p !== o; });
-      if (r === 0) out.push([1, o], outros); else out.push(outros, [1, o]);
-    });
-    return out;
+  var RODADAS = [[[1, 2], [3, 4]], [[2, 4], [1, 3]], [[2, 3], [1, 4]]];
+  function pairsOf() {
+    return RODADAS[0].concat(RODADAS[1], RODADAS[2]);
   }
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
   var MAX_QTD = 10;
 
   var estadios = [], precos = {}, estimados = {}, notas = {}, avisos = {}, jogos = {};
-  var selecoes = {}, SLOT = {}, candidatas = [];
+  var selecoes = {}, SLOT = {}, chavesPO = [];
   var st = { sel: [], qtd: {}, time: null };
+  var grupoOrdem = 'A'; // grupo mostrado em "Como funcionam os confrontos"
 
   // valores sempre inteiros: sem centavos, com ponto de milhar (R$ 1.650)
   function brl(v) { return 'R$ ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -39,7 +36,9 @@
       .sort(function (a, b) { return +a.slice(1) - +b.slice(1); });
   }
   // vaga sem seleção aparece com a posição (ex.: A4)
-  function nomeVaga(v) { return SLOT[v] ? SLOT[v].nome : v; }
+  // nos confrontos, "Repescagem 1" vira "Repesc. 1" para não quebrar a linha
+  function curto(nome) { return nome.replace('Repescagem', 'Repesc.'); }
+  function nomeVaga(v) { return SLOT[v] ? curto(SLOT[v].nome) : v; }
 
   // os dois lados do confronto, como texto
   function lados(codigo) {
@@ -107,7 +106,7 @@
       }
     }
     return nomes.map(function (n, k) {
-      return marca[k] ? '<span class="tag-name' + (certo ? ' br' : '') + '">' + esc(T.nome) + '</span>' : esc(n);
+      return marca[k] ? '<span class="tag-name' + (certo ? ' br' : '') + '">' + esc(curto(T.nome)) + '</span>' : esc(n);
     }).join(' x ');
   }
 
@@ -149,8 +148,13 @@
       return '<div class="group" role="group" aria-label="Grupo ' + g + '"><div class="group-name">Grupo ' + g + '</div><ul>' + vagas + '</ul></div>';
     }).join('');
     // as 6 seleções que disputam a repescagem (sem clique)
-    document.getElementById('po-list').innerHTML = candidatas.map(function (c) {
-      return '<li>' + bandeira(c.bandeira) + '<span>' + esc(c.nome) + '</span></li>';
+    // confrontos sorteados da repescagem (sem clique)
+    document.getElementById('po-list').innerHTML = chavesPO.map(function (c) {
+      // "Repescagem 1: Áustria [bandeira] x [bandeira] El Salvador"
+      return '<li><b class="po-vaga">' + esc(c.vaga) + ':</b>' + c.selecoes.map(function (t, i) {
+        var nome = '<span>' + esc(t.nome) + '</span>';
+        return '<span class="po-sel">' + (i === 0 ? nome + bandeira(t.bandeira) : bandeira(t.bandeira) + nome) + '</span>';
+      }).join('<span class="po-x">x</span>') + '</li>';
     }).join('');
   }
 
@@ -179,7 +183,7 @@
           '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
       }).join('');
       // no celular, cada estádio começa recolhido (só o título); tocar no título abre e fecha a seção inteira,
-      // incluindo o aviso vermelho do estádio, quando houver (avisos_estadio em data/precos.json)
+      // incluindo o aviso vermelho do estádio, que fica no fim do card, quando houver (avisos_estadio em data/precos.json)
       var aviso = avisos[e.uf] ? '<div role="note" class="box box-red city-note">' + avisos[e.uf] + '</div>' : '';
       return '<div class="city-block" data-city="' + e.uf + '"><section class="card city"><div class="city-body"><div class="games">' +
         '<div class="games-head"><h2><button type="button" class="city-toggle" data-toggle="' + e.uf + '" aria-expanded="false">' +
@@ -191,7 +195,7 @@
         linhas + '</div>' +
         '<figure class="map"><span>Selecione uma categoria em cada jogo para ver o preço.</span>' +
         '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></figure>' +
-        '</div></section>' + aviso + '</div>';
+        '</div>' + aviso + '</section></div>';
     }).join('');
     document.getElementById('cidades').innerHTML = html;
   }
@@ -199,6 +203,49 @@
   function icone(tipo, tam) {
     if (tipo === 'red') return '<svg role="img" aria-label="sem preço" viewBox="0 0 16 16" class="ic ic-' + tam + '"><circle cx="8" cy="8" r="8" fill="#c81e1e"/><path d="M8 3.6V9" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#ffffff"/></svg>';
     return '<svg role="img" aria-label="valor estimado" viewBox="0 0 16 16" class="ic ic-' + tam + '"><circle cx="8" cy="8" r="8" fill="#f5b700"/><path d="M8 3.6V9" stroke="#1f2933" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#1f2933"/></svg>';
+  }
+
+  /* ---------- Como funcionam os confrontos ---------- */
+
+  var DIA_DATA = {}; // código do jogo → "Qui, 24/06 · Rio de Janeiro"
+  function montarOrdem() {
+    var g = grupoOrdem, box = document.getElementById('ordem-box');
+    box.setAttribute('aria-label', 'Grupo ' + g);
+    document.getElementById('ordem-lista').innerHTML = [1, 2, 3, 4].map(function (p) {
+      var t = SLOT[g + p];
+      // vaga sem bandeira (repescagem ou "A definir"): retângulo cinza no lugar
+      var marca = (t && t.bandeira) ? bandeira(t.bandeira) : '<span class="flag-vazia" aria-hidden="true"></span>';
+      return '<li><b>' + g + p + '</b>' + marca + '<span>' + esc(t ? t.nome_completo : 'A definir') + '</span></li>';
+    }).join('');
+    var gs = jogosDoGrupo(g), prs = pairsOf();
+    document.getElementById('rodadas').innerHTML = [0, 1, 2].map(function (r) {
+      // a 1ª coluna é sempre o jogo da posição 1
+      var js = [r * 2, r * 2 + 1].map(function (i) { return { c: gs[i], par: prs[i] }; })
+        .sort(function (a, b) { return (b.par.indexOf(1) >= 0) - (a.par.indexOf(1) >= 0); });
+      return '<div class="rodada"><span class="rodada-n">' + (r + 1) + 'ª rodada</span>' + js.map(function (x) {
+        return '<div class="rodada-jogo"><b>' + g + x.par[0] + ' x ' + g + x.par[1] + '</b><span class="rj-nomes">' +
+          x.par.map(function (p) { return esc(nomeVaga(g + p)); }).join(' x ') + '</span><span class="rj-info">' + x.c + ' · ' + DIA_DATA[x.c] + '</span></div>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+
+  // chaveamento (Apêndice A do regulamento): posição de cada jogo no desenho [x, centro y]
+  var BX = { M49: [0, 40], M50: [0, 120], M53: [0, 200], M54: [0, 280], M57: [176, 80], M58: [176, 240], M61: [352, 160],
+    M64: [526, 160], M63: [526, 284], M62: [700, 160], M59: [876, 80], M60: [876, 240],
+    M51: [1052, 40], M52: [1052, 120], M55: [1052, 200], M56: [1052, 280] };
+  var COLS = [[0, 'Oitavas'], [176, 'Quartas'], [352, 'Semifinal'], [526, 'Final'], [700, 'Semifinal'], [876, 'Quartas'], [1052, 'Oitavas']];
+  function montarChave() {
+    var html = COLS.map(function (c) { return '<span class="chave-col" style="left:' + c[0] + 'px">' + c[1] + '</span>'; }).join('');
+    html += Object.keys(BX).map(function (c) {
+      var j = jogos[c], lad = j.x.split('-'), label;
+      if (j.fase === 'oitavas') label = lad.map(function (t) { return t[0] + 'º ' + t[1]; }).join(' x ');
+      else if (j.fase === 'terceiro') label = 'Perd. M' + lad[0] + ' x Perd. M' + lad[1];
+      else label = 'Venc. M' + lad[0] + ' x Venc. M' + lad[1];
+      var cab = c + (j.fase === 'final' ? ' · Final' : j.fase === 'terceiro' ? ' · 3º lugar' : '');
+      return '<div class="chave-jogo ch-' + j.fase + '" style="left:' + BX[c][0] + 'px;top:' + (BX[c][1] - 5) + 'px">' +
+        '<span>' + cab + '</span><b>' + label + '</b><span>' + j.data + ' · ' + esc(j.cidade) + '</span></div>';
+    }).join('');
+    document.getElementById('chave').insertAdjacentHTML('beforeend', html);
   }
 
   function montarTabelaFases() {
@@ -343,14 +390,17 @@
   ]).then(function (res) {
     estadios = res[0].estadios;
     res[2].selecoes.forEach(function (t) { selecoes[t.chave] = t; SLOT[t.grupo + t.posicao] = t; });
-    candidatas = (res[2].repescagem_candidatas && res[2].repescagem_candidatas.lista) || [];
-    if (!candidatas.length) document.querySelector('.po').hidden = true;
+    chavesPO = (res[2].repescagem_chaves && res[2].repescagem_chaves.lista) || [];
+    if (!chavesPO.length) document.querySelector('.po').hidden = true;
     precos = res[1].precos;
     estimados = res[1].estimados || {};
     notas = res[1].notas || {};
     avisos = res[1].avisos_estadio || {};
     estadios.forEach(function (e) {
-      e.jogos.forEach(function (j) { jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto }; });
+      e.jogos.forEach(function (j) {
+        jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data };
+        DIA_DATA[j.codigo] = DIA[j.dia] + ', ' + j.data + ' · ' + e.cidade;
+      });
     });
     montarSelecoes();
     // no celular, grupos e as 6 seleções da repescagem rolam para o lado juntos
@@ -364,6 +414,11 @@
     });
     montarEstadios();
     montarTabelaFases();
+    var selG = document.getElementById('ordem-grupo');
+    selG.innerHTML = 'ABCDEFGH'.split('').map(function (g) { return '<option value="' + g + '">Grupo ' + g + '</option>'; }).join('');
+    selG.addEventListener('change', function () { grupoOrdem = selG.value; montarOrdem(); });
+    montarOrdem();
+    montarChave();
     render();
   }).catch(function () {
     document.getElementById('cidades').innerHTML = '<p class="loading">Não foi possível carregar os jogos. Recarregue a página.</p>';

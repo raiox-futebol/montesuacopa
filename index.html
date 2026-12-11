@@ -25,15 +25,15 @@
     <div class="raiox-text">
       <span class="raiox-kicker">Conheça</span>
       <h2>Raio-X Futebol de Mulheres</h2>
-      <p>Este site foi feito por <b>@raiox_futebol</b>, um projeto sobre dados de competições femininas brasileiras</p>
+      <p>Feito por <b>@raiox_futebol</b>, um projeto sobre dados de competições femininas brasileiras</p>
       <div class="raiox-links"><a class="btn-light" href="https://www.instagram.com/raiox_futebol">Instagram</a><a class="btn-light" href="https://x.com/raiox_futebol">X (Twitter)</a><span class="swipe-hint swipe-hint-light">Arraste para o lado →</span></div>
     </div>
     <div class="raiox-posts">
       <div class="raiox-cards">
-        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-1.png" alt="Post do @raiox_futebol: Em 2026, pelo menos 49 clubes mantiveram o futebol feminino por escolha" width="480" height="407" loading="lazy"></a>
-        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-2.png" alt="Post do @raiox_futebol: Só existe Campeonato Brasileiro Feminino a partir de 2017" width="480" height="407" loading="lazy"></a>
-        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-3.png" alt="Post do @raiox_futebol: 62 edições em 20 anos: competições femininas da CBF de 2007 a 2026" width="480" height="407" loading="lazy"></a>
-        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-4.png" alt="Post do @raiox_futebol: Licenciamento de Clubes em dia? Futebol feminino da Série A em 2027" width="480" height="407" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-1.jpg" alt="Post do @raiox_futebol: Em 2026, pelo menos 49 clubes mantiveram o futebol feminino por escolha" width="640" height="505" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-2.jpg" alt="Post do @raiox_futebol: Só existe Campeonato Brasileiro Feminino a partir de 2017" width="640" height="505" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-3.jpg" alt="Post do @raiox_futebol: 62 edições em 20 anos: competições femininas da CBF de 2007 a 2026" width="640" height="505" loading="lazy"></a>
+        <a href="https://www.instagram.com/raiox_futebol"><img src="assets/capas/capa-4.jpg" alt="Post do @raiox_futebol: Licenciamento de Clubes em dia? Futebol feminino da Série A em 2027" width="640" height="505" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -138,6 +138,7 @@
         <span><i class="sq c3"></i>Cat. 3</span><span><i class="sq c2"></i>Cat. 2</span><span><i class="sq c1"></i>Cat. 1</span>
       </div>
     </div>
+    <div class="phases-body">
     <p class="swipe-hint">Arraste a tabela para o lado →</p>
     <div class="phases-scroll">
       <table>
@@ -148,6 +149,45 @@
     <div class="phases-foot">
       <p>— o estádio não recebe essa fase · <span class="ic-wrap ic-red"><svg role="img" aria-label="sem preço" viewBox="0 0 16 16" class="ic ic-14"><circle cx="8" cy="8" r="8" fill="#c81e1e"/><path d="M8 3.6V9" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#ffffff"/></svg></span> sem preço, ainda sem comprovante <span class="chip-red">Envie seu comprovante!</span><br>Na fase de grupos, todos os jogos do mesmo estádio custam o mesmo, exceto os do Brasil.</p>
       <span class="signature">@raiox_futebol</span>
+    </div>
+    </div>
+  </section>
+
+  <!-- Como funcionam os confrontos: ordem dos jogos de grupo (pela posição no grupo) e chaveamento do mata-mata.
+       O quadro do grupo e as rodadas são montados pelo app.js com os dados de data/selecoes.json. -->
+  <section class="card confrontos" aria-label="Como funcionam os confrontos">
+    <div class="sec-bar"><h2>Como funcionam os confrontos</h2></div>
+    <div class="confrontos-body">
+      <p>De acordo com o <a href="https://digitalhub.fifa.com/asset/4fb32762-7cb6-408e-8a62-a434220a8548/DRAW-PROCEDURES-for-the-fifa-women-s-world-cup-2027.pdf">regulamento do sorteio da FIFA</a>.</p>
+      <div class="conf-part">
+        <h3>Ordem dos jogos na fase de grupos</h3>
+        <p>A ordem é a mesma em todos os grupos e depende só da posição de cada seleção no grupo: a seleção da posição 1 enfrenta a 2, depois a 3 e por fim a 4.<br>Escolha um grupo para ver os jogos dele:</p>
+        <div class="ordem">
+          <div class="ordem-grupo">
+            <div class="ordem-setas" aria-hidden="true">
+              <svg width="48" height="208" viewBox="0 0 48 208"><path d="M48 57 C 26 57, 26 101, 44 101"/><path class="f" d="M40 97 L48 101 L40 105 Z"/><path d="M48 57 C 14 57, 14 145, 44 145"/><path class="f" d="M40 141 L48 145 L40 149 Z"/><path d="M48 57 C 2 57, 2 189, 44 189"/><path class="f" d="M40 185 L48 189 L40 193 Z"/></svg>
+              <span style="left: 22px; top: 70px">1</span><span style="left: 13px; top: 92px">2</span><span style="left: 4px; top: 114px">3</span>
+            </div>
+            <div class="ordem-box" role="group" id="ordem-box" aria-label="Grupo A">
+              <select id="ordem-grupo" aria-label="Escolher grupo"></select>
+              <ul id="ordem-lista"></ul>
+            </div>
+          </div>
+          <div class="rodadas">
+            <div class="rodadas-head"><span></span><span>Jogo da posição 1</span><span>Outro jogo da rodada</span></div>
+            <div id="rodadas"></div>
+          </div>
+        </div>
+      </div>
+      <p class="conf-aviso" role="note"><b>Atenção:</b> a FIFA se reserva o direito de alterar a ordem e as datas dos confrontos.</p>
+      <div class="conf-part">
+        <h3>Chaveamento do mata-mata</h3>
+        <p>1º e 2º de cada grupo avançam às oitavas.</p>
+        <p class="swipe-hint">Arraste o chaveamento para o lado →</p>
+        <div class="chave-scroll"><div class="chave" id="chave">
+          <svg aria-hidden="true" width="1200" height="356" viewBox="0 0 1200 356"><path d="M148 68 H162 V148 M148 148 H162 M162 108 H176 M148 228 H162 V308 M148 308 H162 M162 268 H176 M324 108 H338 V268 M324 268 H338 M338 188 H352 M500 188 H526 M1052 68 H1038 V148 M1052 148 H1038 M1038 108 H1024 M1052 228 H1038 V308 M1052 308 H1038 M1038 268 H1024 M876 108 H862 V268 M876 268 H862 M862 188 H848 M700 188 H674"/></svg>
+        </div></div>
+      </div>
     </div>
   </section>
 

@@ -81,7 +81,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .raiox-links a.btn-light:hover { color: #6e1a39; }
 .raiox-posts { flex: 1 1 0; min-width: 0; }
 .raiox-cards { display: flex; gap: 10px; }
-.raiox-cards a { flex: 1 1 0; min-width: 0; aspect-ratio: 2155 / 1829; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.raiox-cards a { flex: 1 1 0; min-width: 0; aspect-ratio: 2017 / 1590; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
 .raiox-cards img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Seleções classificadas */
@@ -115,8 +115,11 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .po p { margin: 0; font-size: 13px; line-height: 1.5; color: #3e4c59; }
 .po p b { color: #2e1d5c; }
 .po-scroll { overflow-x: auto; padding: 0 3px 3px; }
-.po-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(104px, 132px)); justify-content: space-between; gap: 6px 10px; min-width: 900px; }
-.po-list li { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 8px; border-radius: 8px; border: 1.5px solid #e4e7eb; background: #f8f9fb; color: #3e4c59; font-size: 11.5px; font-weight: 700; line-height: 1.1; }
+.po-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; min-width: 900px; }
+.po-list li { flex: 1 1 0; min-width: 0; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #e4e7eb; background: #f8f9fb; color: #3e4c59; font-size: 11.5px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.po-vaga { margin-right: 4px; font-size: 11px; font-weight: 800; color: #2e1d5c; }
+.po-sel { display: inline-flex; align-items: center; gap: 7px; }
+.po-x { font-weight: 500; color: #7b8794; }
 
 /* Rota: vazia (sem seleção) e legenda das tags */
 .route-empty { flex: 1 1 0; display: flex; align-items: center; padding: 22px 24px; font-size: 15px; color: #3e4c59; }
@@ -184,10 +187,55 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .map img { width: 100%; height: auto; display: block; }
 
 /* Tabela por fase */
-.phases { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
-.phases-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
-.phases-head h2 { margin: 0; font-size: 22px; color: #1f2933; }
-.phases-head h2 span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #616e7c; }
+.phases, .confrontos { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+/* faixa roxa de título (igual a "Seleções classificadas") */
+.phases-head, .sec-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: 52px; background: #2e1d5c; padding: 10px 20px; }
+.phases-head h2, .sec-bar h2 { margin: 0; font-size: 22px; line-height: 1.2; color: #fff; }
+.phases-head h2 span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #d4c6f2; }
+.phases-head .legend { color: #e4dcf7; }
+.phases-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Como funcionam os confrontos */
+.confrontos-body { padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 20px; }
+.confrontos-body > p, .conf-part p { margin: 0; font-size: 14px; line-height: 1.5; color: #3e4c59; }
+.conf-part { display: flex; flex-direction: column; gap: 12px; }
+.conf-part h3 { margin: 0; font-size: 16px; color: #2e1d5c; }
+.conf-aviso { margin: 0; background: #f8f9fb; border: 1px solid #e4e7eb; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; color: #3e4c59; }
+.ordem { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; }
+.ordem-grupo { flex: none; display: flex; align-items: flex-start; }
+.ordem-setas { position: relative; width: 48px; height: 208px; flex: none; }
+.ordem-setas svg { position: absolute; inset: 0; }
+.ordem-setas path { fill: none; stroke: #5b3fa0; stroke-width: 2; }
+.ordem-setas path.f { fill: #5b3fa0; stroke: none; }
+.ordem-setas span { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #5b3fa0; color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ordem-box { width: 190px; display: flex; flex-direction: column; gap: 6px; }
+.ordem-box select { height: 30px; margin-bottom: 2px; border-radius: 6px; border: none; background: #2e1d5c; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; text-align: center; text-align-last: center; cursor: pointer; }
+.ordem-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ordem-box li { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; border: 1.5px solid #e4e7eb; background: #fff; font-size: 12px; font-weight: 700; color: #1f2933; }
+.ordem-box li b { flex: none; width: 22px; font-size: 11px; color: #5b3fa0; }
+.flag-vazia { flex: none; width: 30px; height: 20px; border-radius: 3px; background: #e4e7eb; }
+.rodadas { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+#rodadas { display: flex; flex-direction: column; gap: 8px; }
+.rodadas-head, .rodada { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 8px; }
+.rodadas-head { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
+.rodada-n { display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #2e1d5c; }
+.rodada-jogo { border-radius: 8px; border: 1.5px solid #e4e7eb; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.rodada-jogo b { font-size: 12px; color: #5b3fa0; }
+.rj-nomes { font-size: 14px; font-weight: 700; color: #1f2933; }
+.rj-info { font-size: 12px; color: #616e7c; }
+.chave-scroll { overflow-x: auto; }
+.chave { position: relative; width: 1200px; height: 356px; }
+.chave svg { position: absolute; inset: 0; }
+.chave svg path { fill: none; stroke: #cbd2d9; stroke-width: 2; }
+.chave-col { position: absolute; top: 0; width: 148px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
+.chave-jogo { position: absolute; width: 148px; height: 66px; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; gap: 1px; background: #fff; color: #1f2933; border: 1.5px solid #92305e; }
+.chave-jogo span { font-size: 10.5px; font-weight: 600; opacity: .8; white-space: nowrap; }
+.chave-jogo span:last-child { font-size: 11px; font-weight: 400; }
+.chave-jogo b { font-size: 11.5px; line-height: 1.2; white-space: nowrap; }
+.chave-jogo.ch-oitavas { border-color: #ebc7d6; }
+.chave-jogo.ch-quartas { border-color: #c0628c; }
+.chave-jogo.ch-final { background: #5c1a3a; color: #fff; border-color: #5c1a3a; }
+.chave-jogo.ch-terceiro { border-style: dashed; }
 .legend { display: flex; gap: 14px; font-size: 13px; color: #3e4c59; }
 .legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
@@ -267,6 +315,21 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   /* vaga da repescagem com nome abreviado (Repesc. 1), para caber na coluna */
   .po-longo { display: none; }
   .po-curto { display: inline; }
+
+  /* faixas de título e seção dos confrontos */
+  .phases-head, .sec-bar { padding: 10px 16px; }
+  .phases-head h2, .sec-bar h2 { font-size: 19px; }
+  .phases-body { padding: 14px 12px 16px; }
+  .confrontos-body { padding: 14px 12px 18px; gap: 16px; }
+  /* ordem dos jogos: quadro do grupo em cima, rodadas embaixo */
+  .ordem { flex-direction: column; gap: 14px; }
+  .ordem-grupo { align-self: center; }
+  .rodadas { flex: none; width: 100%; }
+  .rodadas-head { display: none; }
+  .rodada { grid-template-columns: 1fr 1fr; }
+  .rodada-n { grid-column: 1 / -1; }
+  .rj-nomes { font-size: 13px; }
+  .rj-info { font-size: 11px; }
 
   /* Faixa Raio-X: título menor numa linha, texto quebra, botões menores; capas embaixo, rolando para o lado */
   .raiox { padding: 18px 0; gap: 14px; }
