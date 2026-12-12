@@ -34,7 +34,7 @@ Edite `data/precos.json`. Cada estádio (pela UF) tem as fases com `[Cat. 1, Cat
 
 1. Em `data/selecoes.json`, troque `grupo` e `posicao` (1 a 4) de cada seleção pelos reais, incluindo as 3 vagas da repescagem (PO1–PO3). Hoje o arquivo tem só o Brasil (A1) e as outras vagas como "A definir"; a versão com grupos fictícios, usada para testes, está em `data/selecoes_ficticio.json`.
 2. Os confrontos e horários vêm do calendário oficial da FIFA (11/12/2026), em `data/jogos.json`: cada jogo de grupo tem `selecoes` (as duas chaves de `data/selecoes.json`, na ordem oficial) e todos têm `hora`. Se a FIFA mudar algum jogo, edite ali.
-3. O calendário (`data/jogos.json`) e o chaveamento do mata-mata não mudam.
+3. O calendário (`data/jogos.json`) não muda.
 
 ## Publicar no Vercel
 
@@ -55,9 +55,11 @@ Feita para depois do sorteio de 11/12 e **não deve ir ao ar antes dele**: os gr
 - Quadro "Seleções classificadas": clicar numa seleção mostra a rota; clicar de novo, ou em "Ocultar rota" (na faixa do título), oculta. As 3 vagas da repescagem também são clicáveis (posição no lugar da bandeira). Abaixo dos grupos, os 3 confrontos sorteados da repescagem (`repescagem_chaves` em `data/selecoes.json`, sem clique): Repescagem 1 = Áustria x El Salvador, 2 = Venezuela x África do Sul, 3 = Haiti x Gana. Nos confrontos dos jogos, a vaga aparece abreviada ("Repesc. 1").
 - Rota nos confrontos: o nome da seleção vira a tag dentro do texto do jogo. Azul-escuro na fase de grupos (certeza de jogo), azul-claro no mata-mata (possibilidade), no lugar de "1º Grupo X" ou "Venc. M..". Na final e no 3º lugar: "[Seleção] x Venc./Perd. da outra semi".
 - Faixa vinho do Raio-X (de borda a borda) com as capas dos posts, no topo da página; a barra roxa e o aviso vermelho do topo saíram. O aviso da M61 (Cat. 3 sem comprovante) fica logo abaixo do estádio de São Paulo.
-- Horário de cada jogo (calendário oficial, horário de Brasília) ao lado do código na lista de jogos e no chaveamento.
-- Seção "Chaveamento do mata-mata" (fim da página, com link para o regulamento do sorteio e aviso de que a FIFA pode alterar ordem, datas e horários): chaveamento das oitavas à final (Apêndice A), desenhado no `app.js` (`BX`) a partir de `data/jogos.json`.
-- "Preço por jogo, por fase" e "Chaveamento do mata-mata" com a faixa roxa de título, como "Seleções classificadas".
+- Horário de cada jogo (calendário oficial, horário de Brasília) ao lado do código na lista de jogos.
+- Possíveis confrontos no mata-mata (`possiveisHTML` no `app.js`), sempre visíveis numa linha própria embaixo do jogo, na largura toda da caixa; o "x" fica no meio e cada lado encosta nele: oitavas com as bandeiras das 4 seleções do grupo de cada lado; quartas só com as bandeiras, 4 por grupo (no celular, um grupo por linha de cada lado); semifinal, 3º lugar e final não mostram. Com uma seleção escolhida, a bandeira dela fica destacada. A final não mostra confronto ("Venc. M61 x Venc. M62" saiu); com seleção escolhida, continua "[Seleção] x Venc. da outra semi".
+- Celular: o texto do confronto fica centralizado, com o "x" no meio da caixa.
+- O "x" do confronto e da linha de bandeiras fica em negrito, cinza-escuro e um pouco maior.
+- "Preço por jogo, por fase" com a faixa roxa de título, como "Seleções classificadas".
 - Topo: caixas "1 Calcule custos" e "2 Acompanhe uma seleção" no lugar do aviso de pacotes e do aviso do sorteio.
 
 ## Celular (até 640 px)
@@ -70,7 +72,6 @@ Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `s
 - Estádios recolhidos: aparece só o título; tocar abre e fecha a seção inteira (com o aviso vermelho de SP junto). Com uma seleção escolhida, o título mostra quantos jogos da rota estão naquele estádio (ex.: "2 jogos da rota").
 - Mapa do estádio recolhido em "Ver mapa do estádio", logo abaixo do nome do estádio, acima da lista de jogos.
 - "Seu resumo" só com a altura do conteúdo, e barra fixa no rodapé com jogos, ingressos e total quando há jogo marcado.
-- Chaveamento do mata-mata: rolando para o lado, com a dica "Arraste o chaveamento para o lado".
 - Aviso vermelho com letra menor e dica "Arraste para o lado" na tabela por fase e nas capas.
 
 ## Regulamento do sorteio (Draw Procedures, FIFA) — o que vale para o site
@@ -83,3 +84,4 @@ Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `s
 - Mata-mata (Apêndice A) confere com `data/jogos.json`: M49 1A x 2B, M50 1C x 2D, M51 1B x 2A, M52 1D x 2C, M53 1E x 2F, M54 1G x 2H, M55 1F x 2E, M56 1H x 2G; quartas M57 (49-50), M58 (53-54), M59 (51-52), M60 (55-56); semis M61 (57-58), M62 (59-60).
 - Estádios e jogos ficam como estão; após o sorteio a FIFA só confirma os horários.
 - Ordem dos confrontos dentro do grupo: vem do calendário oficial (campo `selecoes` em `data/jogos.json`). Em todos os grupos, a posição 1 enfrenta a 2, a 3 e a 4, nessa ordem (rodada 1: 1 x 2 e 3 x 4; rodada 2: 1 x 3 e 2 x 4; rodada 3: 1 x 4 e 2 x 3).
+- Dica da M61 (`dicas_estadio` em `data/precos.json`): caixa clara com borda azul logo abaixo do aviso vermelho de São Paulo, sugerindo simular com a Cat. 2.

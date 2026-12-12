@@ -15,6 +15,9 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .box { border-radius: 12px; padding: 14px 20px; font-size: 16px; line-height: 1.5; }
 .box-red { background: #c81e1e; color: #fff; border: 2px solid #c81e1e; text-align: center; }
 .box-red a { color: #fff; font-weight: 700; }
+/* dica: caixa clara, borda azul fina, texto escuro (diferente do aviso vermelho) */
+.box-dica { background: #f4f7fc; color: #1f2933; border: 1.5px solid #c5d5f0; text-align: center; }
+.box-dica b { color: #002776; }
 
 .card { background: #fff; border-radius: 14px; box-shadow: 0 1px 3px rgba(31,41,51,.08); }
 
@@ -168,6 +171,21 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 /* rota: o nome da seleção escolhida vira a tag (azul-escuro = jogo certo; azul-claro = possibilidade) */
 .tag-name { display: inline-block; padding: 1px 6px; border-radius: 5px; font-weight: 700; background: #c5d5f0; color: #002776; }
 .tag-name.br { background: #002776; color: #fff; }
+.cf-a, .cf-b { display: inline; }
+/* possíveis confrontos do mata-mata: 3ª linha do jogo, na largura toda; o "x" divide a linha ao meio */
+.game-poss { flex: 0 0 100%; order: 10; padding: 2px 0 8px; }
+.poss { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 10px; }
+/* o "x" em destaque: negrito, maior e cinza-escuro */
+.poss > i, .cf-x { font-style: normal; font-weight: 800; color: #3e4c59; }
+.poss > i { font-size: 15px; line-height: 1; }
+.poss-lado { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.poss-lado:first-child { justify-content: flex-end; }
+.poss-lado:last-child { justify-content: flex-start; }
+.poss-grupo { display: inline-flex; align-items: center; gap: 3px; }
+.poss-sel { display: inline-flex; border-radius: 3px; }
+.poss-sel .flag { width: 24px; height: 16px; border-radius: 2px; }
+.poss-sel .po-pos { width: 24px; height: 16px; font-size: 8px; letter-spacing: 0; border-radius: 2px; }
+.poss-sel.eu { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #002776; }
 .controls { display: flex; align-items: center; gap: 14px; }
 .qtd { flex: none; width: 48px; height: 28px; padding: 0 2px 0 6px; border-radius: 6px; border: 2px solid #cbd2d9; background: #fff; color: #1f2933; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .cats { display: flex; gap: 4px; }
@@ -190,33 +208,14 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .map img { width: 100%; height: auto; display: block; }
 
 /* Tabela por fase */
-.phases, .confrontos { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.phases { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 /* faixa roxa de título (igual a "Seleções classificadas") */
-.phases-head, .sec-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: 52px; background: #2e1d5c; padding: 10px 20px; }
-.phases-head h2, .sec-bar h2 { margin: 0; font-size: 22px; line-height: 1.2; color: #fff; }
+.phases-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: 52px; background: #2e1d5c; padding: 10px 20px; }
+.phases-head h2 { margin: 0; font-size: 22px; line-height: 1.2; color: #fff; }
 .phases-head h2 span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #d4c6f2; }
 .phases-head .legend { color: #e4dcf7; }
 .phases-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
 
-/* Chaveamento do mata-mata */
-.confrontos-body { padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 20px; }
-.confrontos-body > p, .conf-part p { margin: 0; font-size: 14px; line-height: 1.5; color: #3e4c59; }
-.conf-part { display: flex; flex-direction: column; gap: 12px; }
-.conf-part h3 { margin: 0; font-size: 16px; color: #2e1d5c; }
-.conf-aviso { margin: 0; background: #f8f9fb; border: 1px solid #e4e7eb; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; color: #3e4c59; }
-.chave-scroll { overflow-x: auto; }
-.chave { position: relative; width: 1200px; height: 356px; }
-.chave svg { position: absolute; inset: 0; }
-.chave svg path { fill: none; stroke: #cbd2d9; stroke-width: 2; }
-.chave-col { position: absolute; top: 0; width: 148px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
-.chave-jogo { position: absolute; width: 148px; height: 66px; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; gap: 1px; background: #fff; color: #1f2933; border: 1.5px solid #92305e; }
-.chave-jogo span { font-size: 10.5px; font-weight: 600; opacity: .8; white-space: nowrap; }
-.chave-jogo span:last-child { font-size: 11px; font-weight: 400; }
-.chave-jogo b { font-size: 11.5px; line-height: 1.2; white-space: nowrap; }
-.chave-jogo.ch-oitavas { border-color: #ebc7d6; }
-.chave-jogo.ch-quartas { border-color: #c0628c; }
-.chave-jogo.ch-final { background: #5c1a3a; color: #fff; border-color: #5c1a3a; }
-.chave-jogo.ch-terceiro { border-style: dashed; }
 .legend { display: flex; gap: 14px; font-size: 13px; color: #3e4c59; }
 .legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
@@ -261,7 +260,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .intro h1 { font-size: 32px; }
 
   /* aviso vermelho: continua centralizado, letra menor */
-  .box-red { font-size: 14px; padding: 12px 14px; }
+  .box-red, .box-dica { font-size: 14px; padding: 12px 14px; }
 
   /* Seu resumo: só a altura do conteúdo */
   .summary-wrap { min-height: 0; }
@@ -297,11 +296,10 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .po-longo { display: none; }
   .po-curto { display: inline; }
 
-  /* faixas de título e seção dos confrontos */
-  .phases-head, .sec-bar { padding: 10px 16px; }
-  .phases-head h2, .sec-bar h2 { font-size: 19px; }
+  /* faixas de título */
+  .phases-head { padding: 10px 16px; }
+  .phases-head h2 { font-size: 19px; }
   .phases-body { padding: 14px 12px 16px; }
-  .confrontos-body { padding: 14px 12px 18px; gap: 16px; }
 
   /* Faixa Raio-X: título menor numa linha, texto quebra, botões menores; capas embaixo, rolando para o lado */
   .raiox { padding: 18px 0; gap: 14px; }
@@ -343,6 +341,21 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .d-curto { display: none; }
   .d-longo { display: inline; }
   .game-match { grid-area: match; font-size: 14px; line-height: 1.35; color: #3e4c59; }
+  /* confronto centralizado: o "x" no meio da caixa, cada lado encostado nele */
+  .game-match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 6px; }
+  .cf-a { text-align: right; }
+  .cf-b { text-align: left; }
+  .cf-x { font-size: 16px; }
+  .game.tem-poss { grid-template-areas: "sub phase" "match match" "poss poss" "ctl price"; }
+  .game-poss { grid-area: poss; padding: 0 0 2px; }
+  .tem-poss .no-price-box { grid-row: 4; }
+  .poss { gap: 0 6px; }
+  .poss-sel .flag, .poss-sel .po-pos { width: 22px; height: 15px; }
+  .poss-lado { gap: 4px 8px; }
+  /* quartas: um grupo por linha de cada lado (letra + 4 bandeiras) */
+  .poss-quartas .poss-lado { flex-direction: column; gap: 4px; }
+  .poss-quartas .poss-lado:first-child { align-items: flex-end; }
+  .poss-quartas .poss-lado:last-child { align-items: flex-start; }
   .game-phase { grid-area: phase; justify-self: end; width: auto; padding: 2px 10px; font-size: 11.5px; }
   .controls { grid-area: ctl; gap: 10px; }
   .game-price { grid-area: price; width: auto; margin: 0; }

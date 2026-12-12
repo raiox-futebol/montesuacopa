@@ -15,7 +15,7 @@
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
   var MAX_QTD = 10;
 
-  var estadios = [], precos = {}, estimados = {}, notas = {}, avisos = {}, jogos = {};
+  var estadios = [], precos = {}, estimados = {}, notas = {}, avisos = {}, dicas = {}, jogos = {};
   var selecoes = {}, SLOT = {}, chavesPO = [];
   var st = { sel: [], qtd: {}, time: null };
 
@@ -40,7 +40,37 @@
     var p = x.split('-'), a = p[0], b = p[1];
     if (fase === 'oitavas') return [a[0] + 'º Grupo ' + a[1], b[0] + 'º Grupo ' + b[1]];
     if (fase === 'terceiro') return ['Perd. M' + a, 'Perd. M' + b];
+    if (fase === 'final') return [];
     return ['Venc. M' + a, 'Venc. M' + b];
+  }
+
+  /* Possíveis confrontos no mata-mata: quem pode chegar a cada lado do jogo.
+     Só oitavas e quartas: bandeiras das seleções dos grupos que alimentam o lado. */
+  function gruposDoLado(sd, fase) {
+    if (fase === 'oitavas') return [sd[1]];
+    var ant = jogos['M' + sd], p = ant.x.split('-');
+    return gruposDoLado(p[0], ant.fase).concat(gruposDoLado(p[1], ant.fase));
+  }
+  function possiveisHTML(codigo, T) {
+    var j = jogos[codigo], fase = j.fase;
+    if (['oitavas', 'quartas'].indexOf(fase) < 0) return '';
+    var nomes = [];
+    var lado = function (sd) {
+      var gs = gruposDoLado(sd, fase);
+      return '<span class="poss-lado">' + gs.map(function (g) {
+        return '<span class="poss-grupo">' + [1, 2, 3, 4].map(function (n) {
+          var t = SLOT[g + n];
+          if (!t) return '';
+          nomes.push(t.nome_completo);
+          var m = t.bandeira ? bandeira(t.bandeira) : '<span class="po-pos">' + g + n + '</span>';
+          return '<span class="poss-sel' + (T && T.chave === t.chave ? ' eu' : '') + '" title="' + esc(t.nome_completo) + '">' + m + '</span>';
+        }).join('') + '</span>';
+      }).join('') + '</span>';
+    };
+    var p = j.x.split('-');
+    // o "x" no meio: bandeiras do lado A à esquerda dele, do lado B à direita
+    var html = lado(p[0]) + '<i>x</i>' + lado(p[1]);
+    return '<span class="poss poss-' + fase + '" role="note" aria-label="Possíveis confrontos: ' + esc(nomes.join(', ')) + '">' + html + '</span>';
   }
 
   function precoDe(codigo, cat) {
@@ -93,9 +123,12 @@
         }
       }
     }
-    return nomes.map(function (n, k) {
+    if (fase === 'final' && !(T && (marca[0] || marca[1]))) return '';
+    // lado A | x | lado B: no celular o "x" fica no meio da caixa
+    var lado = nomes.map(function (n, k) {
       return marca[k] ? '<span class="tag-name' + (certo ? ' br' : '') + '">' + esc(curto(T.nome)) + '</span>' : esc(n);
-    }).join(' x ');
+    });
+    return '<span class="cf-a">' + lado[0] + '</span><span class="cf-x"> x </span><span class="cf-b">' + lado[1] + '</span>';
   }
 
   /* ---------- ações ---------- */
@@ -154,6 +187,9 @@
         var p = precos[e.uf] && precos[e.uf][j.fase];
         var info = '<div class="game-info"><div class="game-phase ph-' + j.fase + '">' + FASE[j.fase] + '</div>' +
           '<div class="game-match" data-match="' + j.codigo + '"></div></div>';
+        // possíveis confrontos do mata-mata: linha própria, embaixo, na largura toda do jogo
+        var temPoss = ['oitavas', 'quartas'].indexOf(j.fase) >= 0;
+        var poss = temPoss ? '<div class="game-poss" data-poss="' + j.codigo + '"></div>' : '';
         var resto;
         if (p) {
           var botoes = [1, 2, 3].map(function (n) {
@@ -167,12 +203,14 @@
         } else {
           resto = '<div class="no-price-box">Preço não divulgado</div>';
         }
-        return '<div class="game' + (p ? '' : ' no-price') + '" data-game="' + j.codigo + '">' +
-          '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-hora">' + j.hora + '</span><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + '</div>';
+        return '<div class="game' + (p ? '' : ' no-price') + (temPoss ? ' tem-poss' : '') + '" data-game="' + j.codigo + '">' +
+          '<div class="game-sub"><b class="game-code">' + j.codigo + '</b><span class="game-hora">' + j.hora + '</span><span class="game-date"><span class="d-curto">' + DIA[j.dia] + ', </span><span class="d-longo">' + DIA_LONGO[j.dia] + '</span><span class="d-data">' + j.data + '</span></span></div>' + info + resto + poss + '</div>';
       }).join('');
       // no celular, cada estádio começa recolhido (só o título); tocar no título abre e fecha a seção inteira,
       // incluindo o aviso vermelho do estádio, que fica no fim do card, quando houver (avisos_estadio em data/precos.json)
       var aviso = avisos[e.uf] ? '<div role="note" class="box box-red city-note">' + avisos[e.uf] + '</div>' : '';
+      // dica do estádio (dicas_estadio em data/precos.json): caixa clara logo abaixo do aviso vermelho
+      if (dicas[e.uf]) aviso += '<div role="note" class="box box-dica city-note">' + dicas[e.uf] + '</div>';
       return '<div class="city-block" data-city="' + e.uf + '"><section class="card city"><div class="city-body"><div class="games">' +
         '<div class="games-head"><h2><button type="button" class="city-toggle" data-toggle="' + e.uf + '" aria-expanded="false">' +
         esc(e.cidade) + ' <span>' + esc(e.estadio) + '</span><b class="rota-count" hidden></b><i class="chev" aria-hidden="true"></i></button></h2>' +
@@ -191,27 +229,6 @@
   function icone(tipo, tam) {
     if (tipo === 'red') return '<svg role="img" aria-label="sem preço" viewBox="0 0 16 16" class="ic ic-' + tam + '"><circle cx="8" cy="8" r="8" fill="#c81e1e"/><path d="M8 3.6V9" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#ffffff"/></svg>';
     return '<svg role="img" aria-label="valor estimado" viewBox="0 0 16 16" class="ic ic-' + tam + '"><circle cx="8" cy="8" r="8" fill="#f5b700"/><path d="M8 3.6V9" stroke="#1f2933" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#1f2933"/></svg>';
-  }
-
-  /* ---------- Chaveamento do mata-mata ---------- */
-
-  // chaveamento (Apêndice A do regulamento): posição de cada jogo no desenho [x, centro y]
-  var BX = { M49: [0, 40], M50: [0, 120], M53: [0, 200], M54: [0, 280], M57: [176, 80], M58: [176, 240], M61: [352, 160],
-    M64: [526, 160], M63: [526, 284], M62: [700, 160], M59: [876, 80], M60: [876, 240],
-    M51: [1052, 40], M52: [1052, 120], M55: [1052, 200], M56: [1052, 280] };
-  var COLS = [[0, 'Oitavas'], [176, 'Quartas'], [352, 'Semifinal'], [526, 'Final'], [700, 'Semifinal'], [876, 'Quartas'], [1052, 'Oitavas']];
-  function montarChave() {
-    var html = COLS.map(function (c) { return '<span class="chave-col" style="left:' + c[0] + 'px">' + c[1] + '</span>'; }).join('');
-    html += Object.keys(BX).map(function (c) {
-      var j = jogos[c], lad = j.x.split('-'), label;
-      if (j.fase === 'oitavas') label = lad.map(function (t) { return t[0] + 'º ' + t[1]; }).join(' x ');
-      else if (j.fase === 'terceiro') label = 'Perd. M' + lad[0] + ' x Perd. M' + lad[1];
-      else label = 'Venc. M' + lad[0] + ' x Venc. M' + lad[1];
-      var cab = c + ' · ' + j.hora + (j.fase === 'final' ? ' · Final' : j.fase === 'terceiro' ? ' · 3º lugar' : '');
-      return '<div class="chave-jogo ch-' + j.fase + '" style="left:' + BX[c][0] + 'px;top:' + (BX[c][1] - 5) + 'px">' +
-        '<span>' + cab + '</span><b>' + label + '</b><span>' + j.data + ' · ' + esc(j.cidade) + '</span></div>';
-    }).join('');
-    document.getElementById('chave').insertAdjacentHTML('beforeend', html);
   }
 
   function montarTabelaFases() {
@@ -274,6 +291,8 @@
       var row = document.querySelector('[data-game="' + codigo + '"]');
       if (!row) return;
       row.querySelector('[data-match]').innerHTML = confrontoHTML(codigo, T, c1, c2);
+      var ps = row.querySelector('[data-poss]');
+      if (ps) ps.innerHTML = possiveisHTML(codigo, T);
       var en = entrada(codigo), cat = en ? en[1] : null, q = qtdDe(codigo);
       row.classList.toggle('sel', !!en);
       row.querySelectorAll('.cat').forEach(function (b) {
@@ -362,9 +381,10 @@
     estimados = res[1].estimados || {};
     notas = res[1].notas || {};
     avisos = res[1].avisos_estadio || {};
+    dicas = res[1].dicas_estadio || {};
     estadios.forEach(function (e) {
       e.jogos.forEach(function (j) {
-        jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data, hora: j.hora, sel: j.selecoes || [] };
+        jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase, x: j.confronto, data: j.data, dia: j.dia, hora: j.hora, sel: j.selecoes || [] };
       });
     });
     montarSelecoes();
@@ -379,7 +399,6 @@
     });
     montarEstadios();
     montarTabelaFases();
-    montarChave();
     render();
   }).catch(function () {
     document.getElementById('cidades').innerHTML = '<p class="loading">Não foi possível carregar os jogos. Recarregue a página.</p>';
